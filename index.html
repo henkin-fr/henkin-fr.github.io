@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henkin, vos remboursements retrouvés</title>
+<meta name="description" content="Des marques remboursent une partie de vos achats. Henkin rassemble les offres du moment, avec les dates et la source.">
+<link rel="preload" as="image" href="machine.webp">
+<link rel="preload" as="font" type="font/woff2" href="police.woff2" crossorigin><link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(police.woff2) format('woff2')}
+:root{--nuit:#161616;--j:#f5e829;--clair:#f3f2ee;--gris:#dddcd6;--encre:#111}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--clair);color:var(--encre);font:400 18px/1.5 "Bricolage Grotesque",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5.6vw,68px)}.duo h2{font-size:clamp(34px,4.6vw,58px)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:8px}.clair :focus-visible,.gris :focus-visible{outline-color:var(--encre)}.offres :focus-visible{outline-color:#fff}
+.in{max-width:1180px;margin:auto;padding-inline:max(5vw,20px)}.bloc{padding-block:clamp(72px,10vw,136px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:14px 32px;border:0;border-radius:99px;background:var(--j);color:var(--encre);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none;transition:transform .15s,background .15s}
+.cta:hover{background:#fff75c;transform:translateY(-2px)}.cta:active{transform:scale(.98)}.cta svg{width:22px;transition:transform .15s}.cta:hover svg{transform:translateX(4px)}
+
+/* ouverture */
+.hero{--w:max(min(177.7svh,112vw),min(100vw,186svh));position:relative;min-height:max(100svh,440px);background:linear-gradient(#1f1f1f,#1e1d1d 32%,#181818 78%,#302f2f 89%,#2c2c2b);color:#fff;overflow:clip;display:grid;align-items:center}
+.scene{position:absolute;left:0;bottom:0;width:var(--w);aspect-ratio:1672/941;-webkit-mask:linear-gradient(90deg,#000 86%,#0000),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 86%,#0000),linear-gradient(#0000,#000 9%);mask-composite:intersect}
+.scene img{position:absolute;inset:0;width:100%;height:100%}
+.tk{position:absolute;left:var(--x);top:var(--y);width:var(--l);translate:-50% -50%;rotate:var(--r)}.tk svg{display:block;width:100%;height:auto;overflow:visible}
+.tk{animation:sort .9s cubic-bezier(.2,.9,.3,1.08) var(--d) backwards}.tk>div{animation:flotte 5s ease-in-out var(--f) infinite alternate}
+@keyframes sort{from{left:19%;top:55%;scale:.12;rotate:-50deg;opacity:0}30%{opacity:1}}@keyframes flotte{from{transform:translateY(-5px) rotate(-1.5deg)}to{transform:translateY(7px) rotate(2deg)}}
+.barre{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;gap:28px;padding:22px max(4vw,20px)}
+.logo{font-weight:800;font-size:30px;letter-spacing:-.04em}.logo i{font-style:normal;color:var(--j)}.barre .logo{position:absolute;left:calc(var(--w)*.5)}
+.barre a{color:#fff;font-weight:600;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.dit{position:relative;z-index:2;margin-left:calc(var(--w)*.5);padding:84px max(4vw,20px) 40px 0;container-type:inline-size}
+.dit h1{font-size:min(12cqi,11svh,92px)}.dit h1 em{font-style:normal;color:var(--j)}
+.dit p{font-size:clamp(18px,1.5vw,22px);max-width:27em;margin:22px 0 30px}.dit small{display:block;margin-top:16px;font-size:16px}
+@media(max-width:699px),(max-aspect-ratio:115/100){
+.hero{--w:max(100vw,min(200vw,108svh));display:block;background:linear-gradient(#1f1f1f,#2c2c2b calc(var(--w)*.5628),#161616);min-height:0}
+.scene{top:44px;bottom:auto;-webkit-mask:linear-gradient(#0000,#000 9%,#000 84%,#0000);-webkit-mask-composite:source-over;mask:linear-gradient(#0000,#000 9%,#000 84%,#0000)}
+.barre{padding-block:14px}.barre .logo{position:static;margin-right:auto}.dit{margin:0;max-width:none;padding:calc(var(--w)*.5628 - 4px) max(5vw,20px) 56px}
+.dit h1{font-size:min(12cqi,72px)}.dit p{margin:16px 0 22px}.dit .cta{width:100%;max-width:440px}}
+
+/* choix */
+.chapo{font-size:clamp(18px,2vw,23px);margin-top:16px}.loupe{margin-top:30px;max-width:640px}.loupe label{display:block;font-weight:600;margin-bottom:8px}.loupe input{width:100%;min-height:64px;border:4px solid var(--encre);border-radius:18px;background:#fff;color:var(--encre);font:600 21px 'Bricolage Grotesque',Arial,sans-serif;padding:10px 20px}.loupe input::placeholder{color:#66655f;opacity:1;font-weight:400}
+.choix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.choix button{position:relative;border:0;border-radius:26px;background:var(--gris);color:var(--encre);box-shadow:inset 0 0 0 0 var(--encre);padding:20px 12px 16px;font-weight:800;font-size:clamp(16px,1.5vw,20px);line-height:1.1;display:grid;justify-items:center;gap:12px;align-content:space-between;hyphens:manual;transition:transform .2s,box-shadow .2s}.choix button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 6px var(--encre)}
+.choix button:hover{transform:translateY(-6px)}.choix svg{width:min(84px,64%);height:auto}
+
+.offres{margin-top:18px;background:var(--nuit);color:#fff;border-radius:26px;padding:clamp(20px,3vw,36px)}
+.offres li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:16px 0;border-top:2px solid #ffffff2e}.offres li:first-child{border:0;padding-top:0}
+.offres b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}.offres b span{display:block;font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:3px}
+.offres h3{font-size:22px;letter-spacing:-.01em}.offres p{font-size:16px;line-height:1.4}.offres li a{color:inherit;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.choix[hidden]{display:none}#mot::-webkit-search-cancel-button{filter:grayscale(1) brightness(0)}.pistes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pistes:empty{display:none}.pistes button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #111;background:none;color:#111;cursor:pointer}.pistes button:hover{background:var(--j)}.mene{border-left:5px solid var(--j);padding:4px 0 4px 14px;margin-bottom:16px;font-size:18px}.offres .mene{font-size:18px}.offres .mene b{font-size:inherit;letter-spacing:0;line-height:inherit;white-space:normal}.offres .pistes button{border-color:#fff;color:#fff}.offres .pistes button:hover{color:#111;border-color:var(--j)}
+.pied{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:26px}.pied p{flex:1 1 280px;font-size:15px;line-height:1.4}
+@media(max-width:760px){.choix{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choix button{border-radius:18px;font-size:15px;padding:14px 6px 12px;letter-spacing:-.01em}.choix button:last-child{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;align-items:center}.choix button:last-child svg{width:52px}.offres li{grid-template-columns:104px minmax(0,1fr)}.offres b{font-size:28px}.offres li a{grid-column:2}.pied .cta{width:100%}}
+
+/* photo */
+.sombre{background:var(--nuit);color:#fff}.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,7vw,96px);align-items:center}
+.recu{position:relative;width:min(300px,82%);margin:auto;background:#fff;color:var(--encre);padding:30px 26px 44px;rotate:-5deg;font-size:16px;line-height:1.35;clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+.recu p{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:2px dashed #1112}.recu .lu{background:var(--gris);margin-inline:-8px;padding-inline:8px;border:0;font-weight:600}
+.recu::after{content:"";position:absolute;left:0;right:0;height:6px;background:var(--j);top:8%;animation:scan 3.4s ease-in-out infinite alternate}@keyframes scan{to{top:88%}}
+.taches{display:grid;gap:0;margin-top:34px}.taches li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:center;font-size:clamp(19px,2vw,24px);font-weight:600;padding:13px 0;line-height:1.25}
+.taches i{width:40px;height:40px;border-radius:50%;background:var(--gris);display:grid;place-content:center}.taches svg{width:22px;color:var(--encre)}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+
+/* voyage */
+.route{position:relative;margin-top:clamp(110px,12vw,150px)}.rail{position:absolute;left:16.66%;right:16.66%;top:0;height:8px;border-radius:9px;background:#d3d2cb}.rail i{display:block;height:100%;border-radius:9px;background:var(--encre);width:calc(var(--p,1)*100%)}
+.rail .colis{position:absolute;left:calc(var(--p,1)*100%);top:-14px;width:150px;translate:-50% -100%;rotate:calc((var(--p,1) - .5)*14deg)}
+.route ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center}.route li{padding-top:42px;position:relative}.route li::before{content:"";position:absolute;top:-10px;left:50%;translate:-50%;width:28px;height:28px;border-radius:50%;background:var(--clair);border:7px solid var(--encre)}
+.route h3{font-size:clamp(20px,2.4vw,30px);margin-bottom:8px}.route p{font-size:17px;max-width:19em;margin:auto;line-height:1.45}
+@media(max-width:640px){.rail .colis{width:112px}.route ol{gap:10px}.route h3{font-size:19px}.route p{font-size:15px}}
+
+/* questions */
+.gris{background:var(--gris)}.q{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px)}
+details{border-top:3px solid var(--encre)}details:last-of-type{border-bottom:3px solid var(--encre)}summary{list-style:none;cursor:pointer;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.2;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}summary::-webkit-details-marker{display:none}
+summary svg{width:26px;flex:none;transition:transform .2s}details[open] summary svg{transform:rotate(45deg)}details p{padding:0 40px 22px 0}
+@media(max-width:820px){.q{grid-template-columns:minmax(0,1fr)}}
+
+.fin{background:#262626;color:#fff;text-align:center;overflow:clip}.fin h2{margin-bottom:32px}.pluie{display:flex;justify-content:center;gap:clamp(6px,2vw,26px);margin-bottom:40px}.pluie div{width:clamp(74px,14vw,170px)}
+footer{background:var(--nuit);color:#d9d8d2;font-size:15px}footer .in{padding-block:32px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer .logo{font-size:24px;color:#fff}footer p{max-width:44em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="scene"><img src="machine.webp" alt="" width="1672" height="941"><div id="tks" aria-hidden="true"></div></div>
+<div class="barre"><span class="logo">Henkin<i>.</i></span><a href="#offres">Les offres</a><a href="#questions">Questions</a></div>
+<div class="dit"><h1>Ne laissez plus filer <em>vos remboursements.</em></h1><p>Des marques remboursent une partie de vos achats, à condition de le demander à temps. Cherchez votre produit, on vous montre les offres repérées et leurs dates.</p><a class="cta" href="#offres">Vérifier mon achat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><small>Gratuit, sans compte et sans carte bancaire</small></div>
+</header>
+<main>
+<section class="bloc clair" id="offres"><div class="in"><h2>Vous avez acheté quoi ?</h2><p class="chapo">Du lave-linge au paquet de couches, il y a des offres partout.</p><div class="loupe"><label for="mot">Votre produit ou sa marque</label><input id="mot" type="search" autocomplete="off" enterkeyhint="search" placeholder="Perceuse, Samsung, couches…"></div><div class="pistes" id="pistes" role="group" aria-label="Propositions"></div><div class="choix" role="group" aria-label="Type de produit" id="choix"></div><div class="offres" id="liste" aria-live="polite"></div></div></section>
+<section class="bloc sombre"><div class="in duo"><div class="recu" aria-hidden="true"><p><b>Magasin d'exemple</b></p><p class="lu"><span>Lave-linge 9 kg</span><span>449 €</span></p><p><span>Câble</span><span>12 €</span></p><p class="lu"><span>Date</span><span>28 déc.</span></p><p><span>Total</span><span>461 €</span></p></div>
+<div><h2>À préparer avant votre demande</h2><ul class="taches" id="taches"></ul></div></div></section>
+<section class="bloc"><div class="in"><h2>Le voyage de vos 80 €</h2><div class="route" id="route"><div class="rail" aria-hidden="true"><i></i><div class="colis"></div></div><ol><li><h3>Votre facture</h3><p>Gardez-la, avec la référence du produit.</p></li><li><h3>Le site de la marque</h3><p>Vous y déposez votre demande avant la date limite.</p></li><li><h3>Votre compte</h3><p>Si la demande est acceptée, la marque vous paie directement.</p></li></ol></div></div></section>
+<section class="bloc gris" id="questions"><div class="in q"><h2>C'est quoi l'arnaque ?</h2><div id="faq"></div></div></section>
+<section class="bloc fin"><div class="in"><div class="pluie" id="pluie" aria-hidden="true"></div><h2>On regarde pour votre achat ?</h2><a class="cta" href="#offres">Chercher une offre</a></div></section>
+</main>
+<footer><div class="in"><span class="logo">Henkin<i>.</i></span><p>Henkin n'est lié à aucune des marques citées et ne garantit pas le remboursement : c'est la marque qui décide, selon son règlement. <a href="mentions.html" style="color:inherit">Mentions légales</a></p></div></footer>
+<script src="offres.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ticket dentele, avec tranche */
+const bord=(()=>{const n=6,h=130/n;let p='M8 0H212';for(let i=0;i<n;i++)p+=`q-9 ${h/2} 0 ${h}`;p+='H8';for(let i=0;i<n;i++)p+=`q9 ${-h/2} 0 ${-h}`;return p+'Z'})();
+const ticket=(m,c,f)=>`<svg viewBox="0 0 220 138"><path d="${bord}" transform="translate(0 8)" fill="${f}"/><path d="${bord}" fill="${c}"/><rect x="18" y="13" width="184" height="104" rx="10" fill="none" stroke="#111" stroke-opacity=".4" stroke-width="2"/><text x="110" y="70" text-anchor="middle" font-size="56" font-weight="800" letter-spacing="-2" fill="#111">${m}€</text><text x="110" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#111">remboursés</text></svg>`;
+const T=[[80,'#ffffff','#a8a7a1',33.3,22.7,13.3,-19],[50,'#e9e8e2','#96958f',41.9,36,12,-16],[30,'#d6d5ce','#85847e',33.9,50,12.4,14],[20,'#c4c3bc','#77766f',27.4,62.4,9.6,17]];
+$('tks').innerHTML=T.map((t,i)=>`<div class="tk" style="--x:${t[3]}%;--y:${t[4]}%;--l:${t[5]}%;--r:${t[6]}deg;--d:${.25+i*.16}s;--f:${-i*1.3}s"><div>${ticket(t[0],t[1],t[2])}</div></div>`).join('');
+document.querySelector('.colis').innerHTML=ticket(...T[0]);$('pluie').innerHTML=T.map((t,i)=>`<div style="rotate:${[-9,5,-4,8][i]}deg">${ticket(...t)}</div>`).join('');
+/* dessins */
+const E='#111',W='#fff';
+const DESSIN={cuisine:`<path d="M26 14h62v18H56v14H26Z" fill="${E}"/><path d="M26 40h16v56H26Z" fill="${E}"/><rect x="18" y="96" width="80" height="14" rx="5" fill="${E}"/><path d="M52 62h34v18a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14Z" fill="${W}" stroke="${E}" stroke-width="6"/><path d="M86 66h6a7 7 0 0 1 0 14h-6" fill="none" stroke="${E}" stroke-width="6"/><path d="M69 38v14" stroke="#8d8c85" stroke-width="6" stroke-linecap="round"/>`,brico:`<path d="M22 24h54a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8Z" fill="${W}" stroke="${E}" stroke-width="6"/><path d="M28 56h24l6 34H34Z" fill="#8d8c85" stroke="${E}" stroke-width="6" stroke-linejoin="round"/><path d="M24 92h44v16H24Z" fill="${E}"/><path d="M84 40h12M96 40h16" stroke="${E}" stroke-width="10"/><path d="M96 40h18" stroke="#8d8c85" stroke-width="5"/>`,courses:`<path d="M10 48h100l-12 58H22Z" fill="${W}" stroke="${E}" stroke-width="6" stroke-linejoin="round"/><path d="M34 48L50 14M86 48L70 14" stroke="${E}" stroke-width="7" stroke-linecap="round"/><path d="M40 62v30M60 62v30M80 62v30" stroke="#8d8c85" stroke-width="7" stroke-linecap="round"/>`,beaute:`<rect x="34" y="46" width="52" height="64" rx="10" fill="${W}" stroke="${E}" stroke-width="6"/><path d="M50 46V32h20v14" fill="#cfcec8" stroke="${E}" stroke-width="6"/><path d="M60 32V18h-24" fill="none" stroke="${E}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="66" width="28" height="24" rx="4" fill="#8d8c85"/>`,bebe:`<path d="M40 44h40l6 12v44a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V56Z" fill="${W}" stroke="${E}" stroke-width="6" stroke-linejoin="round"/><path d="M37 76h46v24a7 7 0 0 1-7 7H44a7 7 0 0 1-7-7Z" fill="#8d8c85"/><path d="M36 34h48v10H36Z" fill="${E}"/><path d="M48 34q0-10 7-12V14q5-6 10 0v8q7 2 7 12Z" fill="#cfcec8" stroke="${E}" stroke-width="5"/>`,animaux:`<ellipse cx="60" cy="80" rx="27" ry="24" fill="${E}"/><ellipse cx="26" cy="54" rx="11" ry="15" transform="rotate(-24 26 54)" fill="${E}"/><ellipse cx="47" cy="32" rx="11" ry="16" transform="rotate(-8 47 32)" fill="${E}"/><ellipse cx="73" cy="32" rx="11" ry="16" transform="rotate(8 73 32)" fill="${E}"/><ellipse cx="94" cy="54" rx="11" ry="15" transform="rotate(24 94 54)" fill="${E}"/>`,box:`<rect x="12" y="70" width="96" height="34" rx="9" fill="${W}" stroke="${E}" stroke-width="6"/><circle cx="32" cy="87" r="5" fill="${E}"/><circle cx="50" cy="87" r="5" fill="#8d8c85"/><path d="M60 56h.1M46 44a20 20 0 0 1 28 0M33 31a39 39 0 0 1 54 0" fill="none" stroke="${E}" stroke-width="8" stroke-linecap="round"/>`,linge:`<rect x="18" y="8" width="84" height="104" rx="10" fill="${W}" stroke="${E}" stroke-width="6"/><path d="M18 32h84" stroke="${E}" stroke-width="5"/><circle cx="60" cy="72" r="28" fill="#cfcec8" stroke="${E}" stroke-width="6"/><path d="M34 76q13-9 26 0t26 0a26 26 0 0 1-52 0Z" fill="#8d8c85"/><circle cx="86" cy="20" r="5" fill="${E}"/><rect x="28" y="16" width="24" height="8" rx="3" fill="${E}"/>`,
+tele:`<rect x="6" y="18" width="108" height="70" rx="9" fill="${E}"/><rect x="14" y="26" width="92" height="54" rx="3" fill="#cfcec8"/><path d="M14 80l28-30 20 18 16-14 28 26Z" fill="#8d8c85"/><circle cx="84" cy="42" r="8" fill="${W}"/><path d="M42 104h36M60 88v16" stroke="${E}" stroke-width="7" stroke-linecap="round"/>`,
+tel:`<rect x="32" y="6" width="56" height="108" rx="13" fill="${E}"/><rect x="38" y="14" width="44" height="88" rx="6" fill="${W}"/><rect x="45" y="26" width="30" height="22" rx="5" fill="#8d8c85"/><rect x="45" y="55" width="30" height="7" rx="3" fill="#cfcec8"/><rect x="45" y="68" width="20" height="7" rx="3" fill="#cfcec8"/><path d="M53 108h14" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`,
+aspi0:`<path d="M84 12L52 88" stroke="${E}" stroke-width="8" stroke-linecap="round"/><rect x="62" y="26" width="26" height="46" rx="12" transform="rotate(23 75 49)" fill="${W}" stroke="${E}" stroke-width="5"/><path d="M84 12q18-4 16 16" fill="none" stroke="${E}" stroke-width="8" stroke-linecap="round"/><path d="M24 92h52l8 18H16Z" fill="#8d8c85" stroke="${E}" stroke-width="5" stroke-linejoin="round"/><circle cx="12" cy="86" r="4" fill="${W}"/><circle cx="22" cy="76" r="3" fill="${W}"/>`};
+/* la liste vient de offres.js, refaite chaque matin. Une ligne abimee est ignoree. */
+const RAY={linge:'Électro&shy;ménager',cuisine:'Cuisine et café',tele:'Télé et son',tel:'Téléphone et ordi',brico:'Bricolage et jardin',courses:'Courses',beaute:'Beauté et santé',bebe:'Bébé',animaux:'Animaux',box:'Box internet'};
+const jourOk=x=>x===''||/^20\d\d-[01]\d-[0-3]\d$/.test(x),bonne=o=>o&&['marque','montant','produit','au','source'].every(k=>typeof o[k]==='string'&&o[k])&&/^~?\d{1,4}([.,]\d{1,2})? ?[€%]$/.test(o.montant)&&jourOk(o.au)&&jourOk(o.du||'')&&jourOk(o.dossier||'')&&o.source.startsWith('https://');
+const LISTE=(Array.isArray(window.OFFRES)?window.OFFRES:[]).filter(bonne).map(o=>[o.marque.slice(0,60),o.montant,o.produit.slice(0,120),o.du||'',o.au,o.dossier||'',o.source,o.rayon,String(o.mots||'')]);
+const n=new Date(),auj=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+const fr=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:s.slice(0,4)===auj.slice(0,4)?undefined:'numeric'}).replace(/^1 /,'1er ');
+let sel='linge',mot='';const plat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),val=m=>parseFloat(m.replace('~',''))*(m.includes('%')?.1:1);
+/*MOTEUR*/
+/* ---------- Recherche tolerante : mots-cles, fautes, propositions ---------- */
+const moteur=(()=>{
+const nu=t=>String(t||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const jetons=t=>nu(t).slice(0,160).split(/[^a-z0-9]+/).filter(Boolean).slice(0,14);
+const sg=x=>x.length>3?x.replace(/[sx]$/,''):x,cle=l=>l.map(sg).join('');
+const GROS='|gros electromenager|^electromenager',PETIT='|petit electromenager';
+/* nom | rayon | ce que les gens tapent | ce qu'on cherche dans le produit */
+const THEMES=[
+['Lave-linge','linge','lave linge,machine a laver,machine,linge,laveuse,machine laver,machine linge','lave-linge'+GROS],
+['Sèche-linge','linge','seche linge,sechoir,seche','seche-linge'+GROS],
+['Lave-vaisselle','linge','lave vaisselle,vaisselle,machine vaisselle,machine a vaisselle','lave-vaisselle'+GROS],
+['Réfrigérateur','linge','refrigerateur,frigo,frigidaire,frigo americain,combine','frigo|refriger'+GROS],
+['Congélateur','linge','congelateur,congelo,congel,freezer','congel'+GROS],
+['Four','linge','four,cuisiniere,gaziniere,cuisson','\\bfour\\b|cuisson'+GROS],
+['Plaque de cuisson','linge','plaque,plaque induction,plaque a induction,induction,vitroceramique,table de cuisson,plaque de cuisson','plaque|cuisson'+GROS],
+['Micro-ondes','linge','micro onde,micro','micro-?onde'],
+['Hotte','linge','hotte,hotte aspirante','hotte'+GROS],
+['Électroménager','linge','electromenager,gros electromenager,petit electromenager,electro,menager','electromenager|lave-linge|frigo'],
+['Aspirateur','linge','aspirateur,aspi,aspirateur balai,balai,aspirateur robot,robot aspirateur','aspirat'],
+['Nettoyeur','linge','nettoyeur,haute pression,nettoyeur haute pression,nettoyeur vapeur,shampouineuse,nettoyage','nettoyeur'],
+['Fer à repasser','cuisine','fer,fer a repasser,centrale vapeur,repassage,defroisseur','\\bfers?\\b|centrale|defroiss'+PETIT],
+['Machine à café','cuisine','cafe,cafetiere,machine a cafe,machine cafe,machine,expresso,espresso,dosette,capsule,percolateur','cafe|expresso'],
+['Robot de cuisine','cuisine','robot,robot cuisine,robot de cuisine,robot patissier,patissier,multifonction,cuiseur,cuisine','robot'+PETIT],
+['Mixeur','cuisine','mixeur,mixer,mixeur plongeant,blender,batteur,extracteur,extracteur de jus,smoothie','mixeur|blender'+PETIT],
+['Friteuse','cuisine','friteuse,air fryer,friteuse sans huile','friteuse|air fryer'+PETIT],
+['Bouilloire','cuisine','bouilloire,grille pain,toaster,theiere','bouilloire|grille'+PETIT],
+['Machine à soda','cuisine','machine a soda,machine soda,eau gazeuse,gazeuse','machines? a soda'],
+['Télé','tele','tele,tv,television,televiseur,smart tv,ecran plat,ecran,oled,qled,teloche','televis'],
+['Vidéoprojecteur','tele','videoprojecteur,projecteur,retroprojecteur,video projecteur,home cinema','projecteur'],
+['Barre de son','tele','barre de son,barre son,enceinte,son,hifi,chaine hifi,ampli,home cinema,musique','^barres? de son|enceinte'],
+['Écouteurs','tele','ecouteur,casque,casque audio,oreillette,ecouteur sans fil,casque sans fil,ecouteur bluetooth','ecouteur|casque'],
+['Téléphone','tel','telephone,tel,telephone portable,portable,smartphone,mobile,telephone mobile,gsm,android,phone,fone,telephone tactile','telephones?\\b(?! fixe)'],
+['Téléphone fixe','tel','telephone fixe,fixe,telephone maison,telephone sans fil','telephones? fixe'],
+['Ordinateur','tel','ordinateur,ordi,pc,laptop,pc portable,ordinateur portable,ordi portable,portable,notebook,pc gamer,informatique','ordinateur'],
+['Tablette','tel','tablette,tablette tactile','tablette'],
+['Imprimante','tel','imprimante,encre,cartouche,cartouche encre,scanner,impression','imprimante'],
+['Appareil photo','tel','appareil photo,photo,camera,objectif,reflex,camescope,appareil','photo'],
+['Montre connectée','tel','montre,montre connectee,smartwatch,bracelet connecte','montre'],
+['Accessoires','tel','accessoire,chargeur,coque,cable,batterie externe,powerbank','accessoire'],
+['Clavier, souris, écran PC','tel','clavier,souris,ecran pc,moniteur,disque dur,cle usb,carte sd,webcam','clavier|souris|moniteur|disque|carte'],
+['Outils de bricolage','brico','outil,outillage,bricolage,brico,perceuse,visseuse,perceuse visseuse,marteau,tournevis,meuleuse,ponceuse,scie,scie sauteuse,scie circulaire,perforateur,boite a outils,caisse a outils,compresseur,rabot,cle','\\boutil'],
+['Outils de jardin','brico','tondeuse a gazon,tondeuse gazon,tondeuse,gazon,pelouse,taille haie,debroussailleuse,tronconneuse,souffleur,outil jardin,outil de jardin','(outil|bricolage).*jardin'],
+['Jardin','brico','jardin,jardinage,terreau,compost,engrais,plante,fleur,potager,desherbant,mauvaise herbe','jardin|compost|desherb|terreau|engrais'],
+['Anti-nuisibles','brico','piege,rat,piege a rat,moustique,insecte,cafard,fourmi,anti moustique,nuisible','piege|insect'],
+['Humidité','brico','humidite,absorbeur,absorbeur humidite,deshumidificateur,moisissure','humid'],
+['Chauffage','brico','chauffage,radiateur,poele a bois,convecteur,climatisation,climatiseur,clim,ventilateur','radiateur|climat|chauff|ventil'],
+['Peinture','brico','peinture,colle,mastic,enduit,papier peint','peinture|colle|mastic'],
+['Pneus','brico','pneu,roue,voiture,auto,moto,garage,huile moteur,batterie voiture','pneu'],
+['Courses','courses','course,alimentation,nourriture,supermarche,epicerie,aliment','lait|beurre|pack|tranches|chocolat|yaourt'],
+['Lait et fromage','courses','lait,yaourt,fromage,beurre,creme fraiche,laitage,oeuf','\\blait\\b|beurre|yaourt|fromage'],
+['Boissons','courses','boisson,soda,jus,biere,vin,eau,cola,limonade,sirop','coca|boisson|\\bjus\\b|biere'],
+['Viande et végé','courses','viande,jambon,vege,vegetarien,vegan,charcuterie,poulet,steak','vege|jambon|viande'],
+['Chocolat et biscuits','courses','chocolat,biscuit,gateau,bonbon,cereale,petit dejeuner,confiture','chocolat|biscuit|cereale'],
+['Lessive','courses','lessive,adoucissant,produit menager,liquide vaisselle,eponge,detachant','lessive|adoucissant'],
+['Stylos et école','courses','stylo,fourniture,fourniture scolaire,ecole,cahier,feutre,crayon,rentree,papeterie','stylo|cahier|feutre'],
+['Rasoir et tondeuse','beaute','rasoir,lame,rasage,barbe,tondeuse,tondeuse barbe,tondeuse a barbe,tondeuse cheveux','rasoir|tondeuse'],
+['Épilateur','beaute','epilateur,epilation,cire,lumiere pulsee','epilat'],
+['Brosse à dents','beaute','brosse a dent,brosse dent,dent,dentifrice,brosse a dent electrique,brosse electrique,brosse','dents'],
+['Cheveux','beaute','cheveux,cheveu,shampoing,shampooing,coloration,teinture,seche cheveux,lisseur,coiffure,fer a lisser','coloration|cheveux|shamp'],
+['Soins et beauté','beaute','soin,creme,gel douche,savon,deodorant,beaute,hygiene,cosmetique,parfum,maquillage,visage','\\bsoins?\\b|creme|parfum'],
+['Pharmacie','beaute','parapharmacie,pharmacie,vitamine,complement alimentaire,medicament,sante','pharmacie|vitamine'],
+['Massage','beaute','massage,masseur,pistolet de massage','massage'],
+['Couches','bebe','couche,couche bebe,lange,lingette,change bebe','couches|lingette'],
+['Biberon','bebe','biberon,tetine,allaitement,tire lait,lait bebe,lait infantile','biberon|tetine'],
+['Bébé','bebe','bebe,naissance,enfant,nourrisson,poussette,siege auto,puericulture','couches|biberon|poussette|siege auto'],
+['Chien','animaux','chien,chiot,croquette chien,croquette pour chien,nourriture chien,patee','\\bchiens?\\b'],
+['Chat','animaux','chat,chaton,litiere,croquette chat,croquette pour chat,nourriture chat','\\bchats?\\b|litiere'],
+['Animaux','animaux','animal,animaux,croquette,lapin,oiseau','\\bchiens?\\b|\\bchats?\\b|croquette'],
+['Box internet','box','box,internet,box internet,wifi,fibre,adsl,operateur,connexion','bbox|operateur|internet|fibre'],
+['Forfait mobile','box','forfait,forfait mobile,forfait telephone,carte sim,sim,abonnement','forfait|carte sim'],
+['Console de jeu','box','console,console de jeu,jeu video,manette,gaming,gamer','console|manette'],
+['Vélo et trottinette','','velo,velo electrique,trottinette,trottinette electrique','velo|trottinette'],
+['Jouets','','jouet,jeu,poupee,jeu de societe,peluche,puzzle','jouet|poupee|peluche'],
+['Vêtements','','vetement,chaussure,basket,pantalon,tee shirt,veste,robe,manteau,pull,slip,boxer','vetement|chaussure|slips|boxers'],
+['Meubles','','meuble,canape,matelas,lit,table,chaise,armoire,bureau,deco,decoration','meuble|matelas|canape'],
+['Sport','','sport,musculation,tapis de course,fitness,ballon','sport|fitness']
+].map(([nom,rayon,s,c])=>({nom,rayon,saisies:s.split(','),re:new RegExp(c)}));
+/* marques et modeles connus, meme sans offre en ce moment : on oriente quand meme */
+const CONNUS={'Téléphone':'iPhone,Oppo,Honor,Huawei,Motorola,Nokia,OnePlus,Nothing Phone,Fairphone','Tablette':'iPad','Ordinateur':'Apple,MacBook,HP,Lenovo,Asus,Acer,Dell,MSI','Écouteurs':'AirPods,JBL,Bose,Marshall,Sennheiser','Montre connectée':'Apple Watch,Garmin,Fitbit','Appareil photo':'Canon,Nikon,GoPro,Fujifilm','Clavier, souris, écran PC':'Logitech','Télé':'LG','Lave-linge':'Miele,Siemens,Electrolux,Candy,Indesit,Brandt','Réfrigérateur':'Liebherr','Aspirateur':'Dyson,Rowenta,Shark,Roomba,Hoover','Robot de cuisine':'Moulinex,Seb,Tefal,Thermomix,Cookeo,Companion,Smeg,KitchenAid','Machine à café':'Nespresso,Senseo,Tassimo,Krups,Dolce Gusto','Friteuse':'Ninja','Outils de bricolage':'Makita,DeWalt,Milwaukee','Outils de jardin':'Gardena,Stihl,Husqvarna','Pneus':'Michelin,Bridgestone,Goodyear','Boissons':'Pepsi,Orangina,Oasis','Lait et fromage':'Danone,Yoplait,Lactel','Chocolat et biscuits':'Nestlé,Milka,Lindt,Nutella,Kinder','Lessive':'Ariel,Skip','Soins et beauté':"Nivea,L'Oréal,Garnier,Dove,Mixa",'Brosse à dents':'Colgate,Signal','Animaux':'Whiskas,Friskies,Sheba,Pedigree','Box internet':'Orange,SFR,Free,Livebox,Freebox','Console de jeu':'PlayStation,PS5,Xbox,Nintendo,Switch','Jouets':'Lego,Playmobil','Vêtements':'Nike,Adidas,DIM','Meubles':'Ikea,Emma'};
+const VIDE=new Set('de des du la le les l d et en ou un une a au aux avec sans pour par dans sur mon ma mes ton ta je j cherche veux voudrais achete acheter acquis ai offre offres promo promotion reduction remboursement rembourse remboursee remboursements odr cashback bon plan pas cher neuf nouveau nouvelle marque modele produit euro euros prix type genre comme qui que est c ce cette quel quelle svp stp bonjour'.split(' '));
+/* comment ca se prononce : telefone = telephone */
+const son=k=>k.replace(/ph/g,'f').replace(/ch/g,'S').replace(/sh/g,'S').replace(/h/g,'').replace(/qu|q|ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/g(?=[eiy])/g,'j').replace(/z/g,'s').replace(/y/g,'i').replace(/eau|au/g,'o').replace(/ai|ei/g,'e').replace(/(er|ez|et|ee)$/,'e').replace(/[ae][nm](?![aeiou])/g,'A').replace(/(.)\1+/g,'$1').replace(/[etdp]$/,'');
+/* nombre de lettres a changer, inverser, ajouter ou enlever */
+function ecart(a,b,max){if(Math.abs(a.length-b.length)>max)return 99;let p2=[],p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<m)m=v}if(m>max)return 99;p2=p;p=c}return p[b.length]}
+return offres=>{
+ const V=new Map(),pose=(k,x)=>{if(!k)return;const e=V.get(k)||{k,s:son(k),l:[]};if(!e.l.some(y=>y.nom===x.nom))e.l.push(x);V.set(k,e)};
+ THEMES.forEach(t=>t.saisies.forEach(s=>pose(cle(jetons(s)),{nom:t.nom,theme:t})));
+ for(const t in CONNUS)CONNUS[t].split(',').forEach(m=>pose(cle(jetons(m)),{nom:m,marque:cle(jetons(m)),vers:THEMES.find(x=>x.nom===t)}));
+ const fiches=offres.map((o,i)=>{const p=nu(o.produit),ms=String(o.marque).split(/, /);return{i,rayon:o.rayon,p:nu(o.marque)+' '+p,seul:p,marques:ms.map(m=>cle(jetons(m))),noms:ms,mots:new Set([...jetons(o.marque+' '+o.produit),...jetons(o.mots)].map(sg))}});
+ fiches.forEach(f=>f.noms.forEach((m,n)=>{const k=f.marques[n],x=V.get(k)?.l.find(y=>y.marque===k);if(x)return;pose(k,{nom:m,marque:k});const mt=jetons(m);if(mt.length>1&&mt[0].length>4&&!V.has(sg(mt[0])))pose(sg(mt[0]),{nom:m,marque:k})}));
+ /* surnoms et fautes trop loin du vrai nom */
+ const ALIAS={'xiaomi':'chaomi,shaomi,siaomi,mi','bouyguetelecom':'bouig,bouyg,bouygue,buig','cocacola':'coca,koka','iphone':'aifone,ifone,i phone','sodastream':'soda stream','blackdecker':'black decker,black et decker','lorbarista':'l or,barista'};
+ Object.entries(ALIAS).forEach(([k,l])=>{const e=V.get(k);e&&l.split(',').forEach(a=>e.l.forEach(x=>pose(cle(jetons(a)),x)))});
+ /* a quels themes appartient chaque offre : le motif, sinon les mots que les gens tapent */
+ fiches.forEach(f=>{f.th=THEMES.filter(t=>t.re.test(f.seul)||(t.nom==='Boissons'&&t.re.test(f.p)));if(f.th.length)return;const t=jetons(f.seul);for(let n=4;n>0&&!f.th.length;n--)for(let i=0;i+n<=t.length;i++)(V.get(cle(t.slice(i,i+n)))?.l||[]).forEach(x=>x.theme&&!f.th.includes(x.theme)&&f.th.push(x.theme))});
+ const mots=new Set(fiches.flatMap(f=>[...f.mots])),va=(f,t)=>f.th.includes(t),deT=t=>fiches.filter(f=>va(f,t)),tout=[...V.values()];
+ /* le mot connu le plus proche, ou rien */
+ function proche(k){if(k.length<4||/^\d+$/.test(k))return null;const s=son(k),n=k.length;let b=null,q=9;for(const e of tout){const m=Math.max(n,e.k.length);if(e.k.length<4)continue;const max=m<6?1:m<8?1:m<11?2:3;let d=ecart(k,e.k,max);if(d>max){if(s.length>3&&e.s===s)d=1;else if(m>5&&s.length>4&&ecart(s,e.s,1)<=1&&ecart(k,e.k,max+1)<=max+1)d=max+.5;else continue}if(e.s===s)d-=.6;if(k[0]!==e.k[0])d+=.5;const v=d/m;if(v<q){q=v;b=e}}return q<.3?b:null}
+ function comprend(q){const t=jetons(q),br=String(q||'').slice(0,160).toLowerCase().split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean).slice(0,14),vu=br.length===t.length?br:t,pris=Array(t.length).fill(null),libre=(i,n)=>{for(let x=i;x<i+n;x++)if(pris[x])return false;return true},prend=(i,n,e,g)=>{for(let x=i;x<i+n;x++)pris[x]=x===i?{e,g,n}:{}};
+  for(let n=Math.min(5,t.length);n>0;n--)for(let i=0;i+n<=t.length;i++)if(libre(i,n)&&!(n===1&&VIDE.has(t[i]))){const e=V.get(cle(t.slice(i,i+n)));if(e){prend(i,n,e,'');continue}if(n>1&&!VIDE.has(t[i])&&!VIDE.has(t[i+n-1])&&!t.slice(i,i+n).every(x=>VIDE.has(x)||V.has(sg(x))||mots.has(sg(x)))){const k=cle(t.slice(i,i+n)),f=k.length>7&&proche(k);if(f&&(f.s===son(k)||(k.length>9&&ecart(k,f.k,2)<3)))prend(i,n,f,'faute')}}
+  const restes=[];
+  for(let n=Math.min(5,t.length);n>0;n--)for(let i=0;i+n<=t.length;i++){if(!libre(i,n)||VIDE.has(t[i])||VIDE.has(t[i+n-1]))continue;const k=cle(t.slice(i,i+n));
+   if(n===1){if(k.length>1&&mots.has(k)){pris[i]={mot:k};continue}
+    if(k.length>2){const d=tout.filter(e=>e.k.startsWith(k)).sort((a,b)=>a.k.length-b.k.length)[0];if(d&&(i===t.length-1||k.length>4)){prend(i,1,d,'debut');continue}if(k.length>3&&[...mots].some(m=>m.startsWith(k))){pris[i]={mot:k};continue}}}
+   const e=proche(k);if(e)prend(i,n,e,'faute');else if(n===1)restes.push(t[i])}
+  const l=pris.filter(x=>x?.e),faute=l.some(x=>x.g==='faute'),noms=l.map(x=>x.e.l),th=[],ma=[];
+  noms.flat().forEach(x=>{if(x.theme){if(!th.includes(x.theme))th.push(x.theme)}else if(!ma.some(y=>y.marque===x.marque))ma.push(x)});
+  const texte=vu.map((x,i)=>!pris[i]?x:pris[i].e?pris[i].g==='faute'?(pris[i].e.l[0].theme?pris[i].e.l[0].nom.toLowerCase():pris[i].e.l[0].nom):vu.slice(i,i+pris[i].n).join(' '):pris[i].mot?x:'').filter(Boolean).join(' ');
+  return{themes:th,marques:ma,libres:pris.filter(x=>x?.mot).map(x=>x.mot),restes,faute,texte}}
+ function cherche(q){const c=comprend(q),{themes:T,marques:M,libres:L}=c,rend=(l,sur,mot)=>({...c,offres:[...new Set(l)].map(f=>f.i),sur,mot:mot||'',rayons:[...new Set([...T,...M.map(m=>m.vers).filter(Boolean)].map(t=>t.rayon).filter(Boolean))]});
+  const affine=l=>{if(!L.length)return l;const n=f=>L.filter(w=>[...f.mots].some(m=>m===w||(w.length>3&&m.startsWith(w)))).length,x=l.filter(f=>n(f)===L.length);return x.length?x:l};
+  const deM=fiches.filter(f=>M.some(m=>f.marques.includes(m.marque)||f.mots.has(m.marque))),parT=T.flatMap(deT);
+  if(T.length&&M.length){const deux=parT.filter(f=>deM.includes(f)),nm=M.map(m=>m.nom).join(', '),rien='Rien pour '+T[0].nom.toLowerCase()+' '+nm+' en ce moment. ';if(deux.length)return rend(affine(deux),true);
+   return rend(parT.length?parT:deM,false,parT.length?rien+'Voici les autres marques.':deM.length?rien+'Voici les autres offres '+nm+'.':'')}
+  if(T.length)return rend(affine(parT),true);
+  if(M.length){if(deM.length)return rend(affine(deM),true);const v=M.flatMap(m=>m.vers?deT(m.vers):[]);return rend(v,false,v.length?"Pas d'offre "+M.map(m=>m.nom).join(', ')+' en ce moment. Voici la même famille de produits.':'')}
+  if(L.length){const x=affine(fiches);return rend(x.length<fiches.length?x:fiches.filter(f=>L.some(w=>f.mots.has(w))),true)}
+  return rend([],true)}
+ /* propositions sous la case */
+ function propose(q,n=5){const t=jetons(q);if(!t.length)return[];const k=cle(t),out=[],a=x=>{if(out.length<n&&!out.includes(x)&&nu(x)!==nu(q).trim())out.push(x)};
+  if(k.length>1)tout.filter(e=>e.k.startsWith(k)).sort((x,y)=>x.k.length-y.k.length).forEach(e=>e.l.forEach(x=>(x.theme||fiches.some(f=>f.marques.includes(x.marque)))&&a(x.nom)));
+  const c=comprend(q);c.themes.forEach(x=>a(x.nom));
+  c.themes.slice(0,2).forEach(x=>!c.marques.length&&deT(x).forEach(f=>a(x.nom+' '+f.noms[0])));
+  c.marques.forEach(m=>{if(m.vers)a(m.vers.nom);fiches.filter(f=>f.marques.includes(m.marque)).forEach(f=>{const x=f.th[0];x&&a(x.nom+' '+m.nom)})});return out}
+ return{cherche,propose,comprend}}})();
+/*FIN MOTEUR*/
+const OUV=LISTE.filter(o=>(o[5]||o[4])>=auj),CH=moteur(OUV.map(o=>({marque:o[0],produit:o[2],mots:o[8],rayon:o[7]})));
+const puce=l=>l.map(x=>`<button type="button" data-m="${esc(x)}">${esc(x)}</button>`).join('');
+$('choix').innerHTML=Object.entries(RAY).map(([k,c])=>`<button type="button" data-k="${k}" ><svg viewBox="0 0 120 120" aria-hidden="true">${DESSIN[k]}</svg>${c}</button>`).join('');
+const quand=o=>o[4]<auj?`Déjà acheté avant le ${fr(o[4])} ? Dossier possible jusqu'au ${fr(o[5])}`:o[3]>auj?`Achats du ${fr(o[3])} au ${fr(o[4])}`:o[3]?`Acheté entre le ${fr(o[3])} et le ${fr(o[4])}`:`Acheté jusqu'au ${fr(o[4])}`;
+function montre(){const q=mot.trim(),r=q?CH.cherche(q):null;
+ document.querySelectorAll('#choix button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.k===sel));$('liste').classList.toggle('cherche',!!q);$('choix').hidden=!!q;
+ $('pistes').innerHTML=q.length>1?puce(CH.propose(q)):'';
+ const l=(r?r.offres.map(i=>OUV[i]):OUV.filter(o=>o[7]===sel)).sort((a,b)=>(b[4]>=auj)-(a[4]>=auj)||val(b[1])-val(a[1])),
+  mene=r?(r.faute?`<p class="mene">Résultats pour <b>${esc(r.texte)}</b></p>`:'')+(r.mot?`<p class="mene">${esc(r.mot)}</p>`:''):'';
+ $('liste').innerHTML=mene+(l.length?`<ul>${l.map(o=>`<li><b>${o[1][0]==='~'?"<span>jusqu'à</span>":''}${o[1].replace('~','')}</b><div><h3>${esc(o[0])}</h3><p>${esc(o[2])}<br>${quand(o)}</p></div><a href="${o[6]}" target="_blank" rel="noopener">Voir la source</a></li>`).join('')}</ul>`:`<h3>${!q?"Pas d'offre repérée ici en ce moment.":r.themes.length||r.marques.length?'Rien de repéré pour « '+esc(r.texte)+' » en ce moment.':'« '+esc(q)+' » ne nous dit rien.'}</h3><p style="margin-top:8px">${!q||r.themes.length||r.marques.length?"Ce n'est qu'une sélection : regardez aussi sur le site de la marque.":'Essayez un mot plus simple, la marque, ou un de ceux-ci.'}</p>${q?'<div class="pistes">'+puce(['Lave-linge','Téléphone','Télé','Machine à café','Couches'])+'</div>':''}`)+`<div class="pied"><p>${jourOk(window.OFFRES_MAJ||'-')?'Liste mise à jour le '+fr(OFFRES_MAJ)+'. ':''}Certaines références seulement : le règlement de la marque fait foi.</p></div>`}
+$('mot').oninput=e=>{mot=e.target.value.slice(0,60);montre()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mot=$('mot').value=b.dataset.m;montre();$('mot').focus({preventScroll:true})}});
+$('choix').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;mot=$('mot').value='';montre()}};montre();
+const OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+$('taches').innerHTML=[['La facture, avec la date bien lisible'],['La référence exacte du produit'],['Le code-barres, si la marque le demande'],['Votre RIB, à donner seulement à la marque'],['La date limite pour envoyer la demande']].map(t=>`<li><i>${OK}</i>${t[0]}</li>`).join('');
+$('faq').innerHTML=[["Pourquoi une marque rendrait de l'argent ?","Pour vendre plus. Elle affiche « 80 € remboursés », et beaucoup d'acheteurs oublient de demander. Henkin est là pour ceux qui oublient."],['Vous voyez mon RIB ?',"Non. Ce site ne demande ni RIB, ni carte, ni compte. Vous donnez vos papiers à la marque, sur son site."],["Ça coûte combien ?","Rien. Le site montre des offres, il ne vend rien et n'encaisse rien."],["Je suis sûr d'être remboursé ?","Non. La marque décide, selon son règlement. Lisez-le avant d'acheter : certaines références seulement sont concernées."]].map((q,i)=>`<details ${i?'':'open'}><summary>${q[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>${q[1]}</p></details>`).join('');
+/* le ticket avance avec la page */
+const route=$('route');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t=0;const suit=()=>{t=0;const r=route.getBoundingClientRect(),h=innerHeight;route.style.setProperty('--p',Math.max(0,Math.min(1,(h*.86-r.top)/(h*.5))).toFixed(3))};addEventListener('scroll',()=>{t||(t=requestAnimationFrame(suit))},{passive:true});addEventListener('resize',suit);suit()}
+</script>
+</body>
+</html>
