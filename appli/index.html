@@ -2,204 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Henkin, essai gratuit avec facture</title>
-<meta name="theme-color" content="#161616">
-<link rel="icon" href="icone-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Henkin</title>
+<meta name="description" content="Ajoutez une facture, Henkin trouve l’offre de remboursement de la marque et prépare votre demande.">
+<meta name="theme-color" content="#4a03b8">
+<meta name="apple-mobile-web-app-title" content="Henkin">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
-<style>
-@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url(police.woff2) format('woff2')}
-:root{--nuit:#161616;--j:#f5e829;--clair:#f3f2ee;--gris:#dddcd6;--encre:#111;--vert:#0b7a43;--bleu:#2347d9;--rose:#ffb8d2}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--j);color:var(--encre);font:400 17px/1.45 "Bricolage Grotesque",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
-:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
-.page{max-width:1120px;margin:auto;padding:36px 28px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;min-height:100vh}
-.logo{font-weight:800;font-size:26px;letter-spacing:-.04em}.logo i{font-style:normal;color:var(--j)}
-.guide h1{font-size:clamp(32px,4.2vw,52px)}.marque-demo{display:inline-block;background:var(--encre);color:#fff;font-weight:700;padding:6px 14px;border-radius:8px;margin-bottom:18px;font-size:16px}
-.guide>p{margin-top:14px;max-width:34em}
-.guide h2{font-size:21px;margin:28px 0 12px}
-.sims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sims button{background:#fff;border-radius:16px;padding:14px 16px;min-height:64px;line-height:1.25}.sims button b{display:block;font-weight:800}.sims button span{font-size:15px}
-.sims button:hover{background:var(--encre);color:#fff}
-.dit{min-height:3em;margin-top:14px;font-weight:600}
-.raz{text-decoration:underline;text-underline-offset:4px;font-weight:600;min-height:44px;padding:0}
-.tel{height:min(780px,calc(100vh - 48px));min-height:560px;background:var(--clair);border:11px solid var(--encre);border-radius:52px;overflow:hidden;position:relative;display:flex;flex-direction:column}
-.tete{background:var(--nuit);color:#fff;padding:16px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tete span:last-child{font-size:14px}
-.vue{flex:1;overflow-y:auto;padding:22px 20px 28px;overscroll-behavior:contain}
-.vue h2{font-size:29px}.vue h3{font-size:18px;letter-spacing:-.01em}
-.nav{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:2px solid var(--gris)}
-.nav button{min-height:58px;font-weight:700;text-align:center;display:flex;gap:9px;align-items:center;justify-content:center}.nav svg{width:22px}.nav [aria-current=page]{box-shadow:inset 0 5px var(--encre)}
-.cta{display:block;width:100%;min-height:56px;border-radius:99px;background:var(--encre);color:#fff;font-weight:800;font-size:18px;text-align:center;padding:10px 22px;margin-top:18px}
-.cta.jaune{background:var(--j);color:var(--encre)}.cta:disabled{background:var(--gris);color:#5b5a55;cursor:not-allowed}
-.second{display:block;width:100%;min-height:48px;text-align:center;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
-.vide{background:var(--nuit);color:#fff;border-radius:26px;padding:24px 22px;margin-top:18px}.vide h3{font-size:23px;margin-bottom:8px}
-.achats{margin-top:18px;display:grid;gap:10px}
-.achats button{width:100%;background:#fff;border-radius:20px;padding:15px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center}
-.achats b{font-weight:800;line-height:1.2}.achats .m{font-weight:800;font-size:22px;white-space:nowrap}.achats small{font-size:15px;grid-column:1/-1}
-.etat{font-weight:700}.etat.ok{color:var(--vert)}.etat.act{color:var(--bleu)}
-.regl{margin-top:18px;background:#fff;border-radius:22px;padding:2px 16px}
-.regl li{border-top:2px solid var(--clair)}.regl li:first-child{border:0}
-.regl button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:14px;align-items:center;padding:15px 0}
-.regl b{font-weight:800;display:block;line-height:1.2}.regl small{font-size:15px;line-height:1.35;display:block;margin-top:3px}
-.regl i{width:58px;height:34px;border-radius:99px;background:#85847e;position:relative;transition:background .2s}.regl i::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .2s}
-[aria-checked=true] i{background:var(--vert)}[aria-checked=true] i::after{left:28px}[aria-disabled=true]{color:#6a6963}
-.notif{position:absolute;z-index:5;left:10px;right:10px;top:10px;background:#fff;border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 10px 34px #0006;animation:tombe .45s cubic-bezier(.2,.9,.3,1.15)}
-.notif svg{width:42px;border-radius:11px}.notif b{display:block;font-weight:800;line-height:1.2}.notif span{font-size:15px;line-height:1.3;display:block}
-@keyframes tombe{from{transform:translateY(-130%)}}
-.feuille{position:absolute;inset:0;z-index:6;background:#111b;display:flex;align-items:flex-end}.feuille>div{background:#fff;border-radius:28px 28px 0 0;padding:24px 20px 16px;width:100%;max-height:94%;overflow:auto}.feuille h2{font-size:25px}
-.oui{margin-top:14px;display:grid;gap:9px}.oui li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:16px;line-height:1.35}.oui svg{width:22px;margin-top:1px}
-.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.choix button{border:2px solid var(--gris);border-radius:14px;min-height:48px;text-align:center;font-weight:700}.choix [aria-pressed=true]{border-color:var(--encre);background:var(--j)}
-.vue .note a{color:inherit}.offre{background:var(--j);border-radius:26px;padding:22px 20px;margin-top:14px}.offre .m{font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:2px 0 8px}
-.fiche{margin-top:16px;background:#fff;border-radius:20px;padding:4px 16px}.fiche div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:2px solid var(--clair)}.fiche div:first-child{border:0}.fiche dt{font-size:16px}.fiche dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
-.fiche button{color:var(--bleu);font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:right;padding:0}
-.pas{margin-top:20px;display:grid;gap:4px}.pas li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:46px;font-weight:600;color:#6a6963}.pas i{width:30px;height:30px;border-radius:50%;background:var(--gris);display:grid;place-content:center}.pas svg{width:18px;visibility:hidden}.pas .fait{color:var(--encre)}.pas .fait i{background:var(--j)}.pas .fait svg{visibility:visible}
-.note{font-size:15px;margin-top:14px;line-height:1.4}.info{background:var(--rose);border-radius:16px;padding:13px 15px;margin-top:14px;font-size:16px;line-height:1.38}
-.retour{font-weight:700;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;margin-top:-8px}
-.capture{margin-top:16px;border:3px dashed var(--encre);border-radius:20px;padding:20px;width:100%;text-align:center;font-weight:700;background:#fff;min-height:110px}
-
-.ajout{display:grid;gap:10px;margin-top:16px}.ajout>*{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:20px;padding:14px 16px;min-height:72px;width:100%;cursor:pointer;position:relative;line-height:1.25}
-.ajout>:first-child{background:var(--j)}.ajout svg{width:38px}.ajout b{display:block;font-weight:800;font-size:18px}.ajout span span{font-size:15px}
-.ajout input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}.ajout>:focus-within{outline:3px solid var(--bleu);outline-offset:2px}
-.champ{display:block;margin-top:13px}.champ span{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:5px}.champ em{font-style:normal;font-size:15px;color:#b3123f}
-.champ input,.champ textarea{width:100%;min-height:50px;border:2px solid var(--encre);border-radius:14px;background:#fff;color:var(--encre);font:500 17px 'Bricolage Grotesque',Arial,sans-serif;padding:9px 14px}.champ textarea{min-height:190px;resize:vertical}.champ .abs{border-color:#b3123f}
-.deux{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
-.barre{height:16px;border-radius:9px;background:var(--gris);overflow:hidden;margin-top:22px}.barre i{display:block;height:100%;background:var(--encre);width:4%;transition:width .3s}
-.apercu{display:block;max-width:100%;max-height:170px;border-radius:12px;margin:14px auto 0}
-.off{margin-top:14px;display:grid;gap:12px}.off li{background:#fff;border-radius:22px;padding:16px}.off li:first-child{background:var(--j)}.off .m{font-weight:800;font-size:36px;letter-spacing:-.04em;line-height:1.05;margin:2px 0 6px}.off p{font-size:16px;line-height:1.35}
-.copie{margin-top:16px;background:#fff;border-radius:20px;padding:4px 16px}.copie li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:2px solid var(--clair);padding:9px 0}.copie li:first-child{border:0}.copie small{display:block;font-size:15px}.copie b{overflow-wrap:anywhere}.copie button{font-weight:800;color:var(--bleu);min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.coche{margin-top:10px;display:grid}.coche label{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:48px;font-weight:600;line-height:1.25}.coche input{width:26px;height:26px;accent-color:var(--encre);margin:0}
-a.cta{text-decoration:none;display:flex;align-items:center;justify-content:center}.vue h3{margin-top:22px}.vide h3{margin-top:0}.resume{background:#fff;border-radius:20px;padding:13px 16px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;line-height:1.3}.resume b{display:block;overflow-wrap:anywhere}.resume button{font-weight:800;color:var(--bleu);text-decoration:underline;text-underline-offset:3px;min-height:44px}
-.champ .aide{display:block;font-weight:400;font-size:15px;margin:0}.agenda{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.agenda>*{border:2px solid var(--encre);border-radius:14px;min-height:50px;font-weight:700;color:var(--encre);text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;line-height:1.2;background:#fff}
-.prom{font-size:15px;margin-top:16px;line-height:1.4}
-@media(max-width:860px){
-.ordi{display:none}.page{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0}.tel{order:-1;border-width:0;border-radius:0;height:100vh;height:100svh;min-height:540px}.guide{padding:28px 16px 40px}
-.guide h1{font-size:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preload" as="font" type="font/woff2" href="texte.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-<section class="guide">
-<p class="marque-demo">Version d'essai gratuite</p>
-<h1>Votre facture suffit pour trouver l'offre</h1>
-<p>Remplissez vos infos une seule fois, ajoutez une facture, vérifiez. Tout reste sur votre appareil.</p><p class="ordi">Sur ordinateur, vous pouvez aussi coller une image avec Ctrl+V ou glisser un fichier ici.</p>
-<h2>Essayer avec un faux achat</h2>
-<div class="sims">
-<button type="button" id="s-pdf" data-f="exemple" data-v="pdf"><b>Facture PDF</b><span>Écouteurs Samsung</span></button>
-<button type="button" id="s-img" data-f="exemple" data-v="img"><b>Photo de ticket</b><span>Lave-linge Haier</span></button>
-<button type="button" id="s-mail" data-f="exemple" data-v="mail"><b>Texte de mail</b><span>Perceuse Ryobi</span></button>
-<button type="button" id="s-rien" data-f="exemple" data-v="rien"><b>Sans offre</b><span>Câble USB</span></button>
-</div>
-<button class="raz" id="raz" type="button" style="margin-top:14px">Recommencer</button>
-</section>
-<section class="tel" aria-label="Appli Henkin, version d'essai">
-<div class="tete"><span class="logo">Henkin<i>.</i></span><span>Essai</span></div>
-<div class="vue" id="vue" tabindex="-1"></div>
-<nav class="nav" id="nav" aria-label="Appli"></nav>
-<div id="dessus"></div>
-</section>
-</main>
+<nav class="menu" id="menu" aria-label="Navigation"></nav>
+<main id="vue" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="depot" id="depot" aria-hidden="true"><p>Déposez votre facture</p></div>
 <script src="offres.js"></script>
+<script src="dessins.js"></script>
+<script src="moteur.js"></script>
 <script src="lecture.js"></script>
-<script>
-{
-const $=i=>document.getElementById(i),L=window.OFFRES||[],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const jour=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,AUJ=()=>jour(new Date());
-const lu=s=>{const[a,m,j]=s.split('-');return new Date(+a,m-1,+j)},fr=s=>s?lu(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
-const mont=o=>o.montant[0]==='~'?"jusqu'à "+o.montant.slice(1):o.montant;
-/* date limite : la plus proche entre celle de l'offre et « sous N jours après l'achat » */
-function limite(o,achat){const n=/dossier sous (\d+) jours/i.exec(o.produit),l=[o.dossier||''];if(n&&achat){const d=lu(achat);d.setDate(d.getDate()+ +n[1]);l.push(jour(d))}return l.filter(Boolean).sort()[0]||''}
-const reste=d=>{const n=Math.round((lu(d)-lu(AUJ()))/864e5);return n<0?'Date dépassée':n===0?"Dernier jour aujourd'hui":n===1?'Il reste 1 jour':`Il reste ${n} jours`};
-const INF='henkin-infos-1',CH=[['prenom','Prénom','given-name'],['nom','Nom','family-name'],['adresse','Adresse','street-address'],['cp','Code postal','postal-code'],['ville','Ville','address-level2'],['mail','E-mail','email'],['tel','Téléphone','tel']];
-let infos={},brouillon=null;try{infos=JSON.parse(localStorage.getItem(INF))||{}}catch{}
-const aInfos=()=>CH.some(([k])=>infos[k]);
-/* marques dont le règlement lu interdit ou encadre les demandes automatisées */
-const MAIN=['somfy','bosch'],mode=m=>MAIN.includes(Lecture.norme(m))?'main':'ok';
-const dansCadre=(()=>{try{return window.top!==window}catch{return true}})();
-let dl=null,installe=null;
-const CLE='henkin-essai-1',PIECES=['Facture ou ticket','Étiquette de la boîte ou numéro de série','RIB'];
-const rappel=d=>{const j=lu(d),t=lu(AUJ());j.setDate(j.getDate()-3);t.setDate(t.getDate()+1);const x=j<t?t:j;return x>lu(d)?null:jour(x)};
-const titre=(o,d)=>`Remboursement ${o.marque} : demande jusqu'au ${lu(d).toLocaleDateString('fr-FR')}`;
-const ics=(o,d)=>{const x=rappel(d).replace(/-/g,''),t=s=>s.replace(/[\\;,]/g,c=>'\\'+c),pli=l=>{const e=new TextEncoder();let o='',n=0;for(const c of l){const k=e.encode(c).length;if(n+k>73){o+='\r\n ';n=1}o+=c;n+=k}return o};
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Henkin//FR','BEGIN:VEVENT',`UID:${Date.now()}@henkin`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${x}T090000`,`DTEND:${x}T091500`,`SUMMARY:${t(titre(o,d))}`,`URL:${o.source}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Henkin','TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(pli).join('\r\n')};
-const google=(o,d)=>{const x=rappel(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titre(o,d))+`&dates=${x}T090000/${x}T091500&ctz=Europe/Paris`};
-const vide=()=>({produit:'',magasin:'',date:'',prix:''});
-const neuf=()=>({ecran:'accueil',garde:false,achats:[],ouvert:0,n:0,f:vide(),brut:'',exact:false,texte:'',err:'',msg:''});
-let S=neuf(),tour=0,image='';
-const garde=()=>{try{S.garde?localStorage.setItem(CLE,JSON.stringify({achats:S.achats,n:S.n})):localStorage.removeItem(CLE)}catch{}};
-const cour=()=>S.achats.find(a=>a.id===S.ouvert);
-const IC={photo:'<rect x="4" y="11" width="32" height="23" rx="5"/><path d="M13 11l3-5h8l3 5"/><circle cx="20" cy="22" r="6.5"/>',mail:'<rect x="4" y="8" width="32" height="24" rx="4"/><path d="M5 11l15 12 15-12"/>',main:'<path d="M8 32l2-8L27 7l6 6-17 17z"/><path d="M23 11l6 6"/>'};
-const ic=k=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
-const ret='<button class="retour" type="button" id="ret" data-f="va" data-v="accueil">Retour aux achats</button>';
-const V={
-accueil(){const k=a=>(a.envoye?'z':'')+(limite(a.o,a.f.date)||'y'),l=[...S.achats].sort((a,b)=>k(a)<k(b)?-1:1);return `<h2>${l.length?'Vos achats':"Qu'avez-vous acheté ?"}</h2>${l.length?`<ul class="achats">${l.map(a=>{const o=a.o,d=limite(o,a.f.date);return `<li><button type="button" id="a${a.id}" data-f="ouvre" data-v="${a.id}"><b>${esc(a.f.produit||o.marque)}</b><span class="m">${esc(mont(o))}</span><small class="etat ${a.envoye?'ok':'act'}">${a.envoye?'Demande envoyée par vous':d?reste(d):'Date limite à vérifier'}</small></button></li>`}).join('')}</ul><h3>Ajouter un achat</h3>`:''}
-<div class="ajout"><label>${ic('photo')}<span><b>Photo, capture ou PDF</b><span>Ticket, facture, page de commande</span></span><input type="file" id="fichier" accept="image/*,application/pdf" aria-label="Photo, capture ou PDF"></label>
-<button type="button" id="coller" data-f="va" data-v="coller">${ic('mail')}<span><b>Texte d'un mail</b><span>Collez ici votre mail de commande</span></span></button>
-<button type="button" id="main" data-f="main">${ic('main')}<span><b>Remplir à la main</b><span>Produit, magasin, date, prix</span></span></button></div>${S.err?`<p class="info" role="alert">${esc(S.err)}</p>`:''}${aInfos()?'':`<button class="second" type="button" id="versinfos" data-f="va" data-v="infos">Remplir mes infos une fois pour toutes</button>`}<p class="prom">Gratuit. Votre facture reste sur votre appareil.</p>`},
-coller(){return ret+`<h2>Collez votre mail de commande</h2><label class="champ"><span>Texte du mail</span><textarea id="texte" data-c="texte" placeholder="Commande du…">${esc(S.texte)}</textarea></label><button class="cta" type="button" id="lire" data-f="lireTexte">Chercher une offre</button>`},
-infos(){const f=brouillon||infos;return ret+`<h2>Mes infos</h2><p class="note" style="margin-top:8px">Henkin les remet dans chaque dossier. Elles restent sur cet appareil.</p>${CH.map(([k,t,a])=>`<label class="champ"><span>${t}</span><input id="i-${k}" data-i="${k}" autocomplete="${a}" ${k==='mail'?'type="email"':k==='tel'?'type="tel"':k==='cp'?'inputmode="numeric"':''} value="${esc(f[k])}"></label>`).join('')}<p class="info">Votre RIB n'est pas demandé ici. Vous le donnez seulement à la marque.</p><button class="cta" type="button" id="okinfos" data-f="okinfos">Enregistrer sur cet appareil</button>${aInfos()?'<button class="second" type="button" id="supinfos" data-f="supinfos">Effacer mes infos</button>':''}<p class="note" role="status">${esc(S.msg)}</p>`},
-lecture(){return `<h2>Lecture de votre facture</h2><p class="note" id="phase">Préparation de la lecture. La première fois, environ 6 Mo à charger.</p><div class="barre"><i id="jauge"></i></div><button class="second" type="button" id="annule" data-f="annule">Annuler</button>`},
-verif(){const c=(k,t,x='',cl='')=>`<label class="champ ${cl}"><span>${t}${S.brut&&!S.f[k]?'<em>non trouvé</em>':''}</span><input id="c-${k}" data-c="${k}" value="${esc(S.f[k])}" class="${S.brut&&!S.f[k]?'abs':''}" autocomplete="off" ${x}></label>`;
-return ret+`<h2>Vérifiez ce qui a été lu</h2>${image?`<img class="apercu" src="${image}" alt="Votre facture">`:''}${S.brut?`<p class="note">${S.exact?'Texte récupéré directement. Corrigez si besoin.':'Une photo peut être mal lue. Comparez avec votre facture.'}</p>`:''}${c('produit','Produit et marque')}${c('magasin','Magasin')}<div class="deux">${c('date','Date',`type="date" max="${AUJ()}"`)}${c('prix','Total payé (€)','inputmode="decimal"')}</div>${S.err?`<p class="info" role="alert">${esc(S.err)}</p>`:''}<button class="cta" type="button" id="cherche" data-f="cherche">Chercher une offre</button>`},
-offres(){const l=S.res||[],q=o=>{const d=S.f.date;return !d?['Date d\'achat à préciser',0]:(o.du&&d<o.du)||d>o.au?[`Hors dates : achat du ${o.du?fr(o.du):'début'} au ${fr(o.au)}`,0]:limite(o,d)&&limite(o,d)<AUJ()?['Délai de demande dépassé',0]:['Votre date d\'achat correspond',1]};
-return `${ret}<h2>${l.length?(l.length>1?'Quelle offre correspond ?':'Une offre à vérifier'):'Aucune offre trouvée'}</h2><div class="resume"><span><b>${esc(S.f.produit||'Produit non trouvé')}</b>${[S.f.magasin,S.f.date?'acheté le '+lu(S.f.date).toLocaleDateString('fr-FR'):'date non trouvée',S.f.prix&&S.f.prix+'\u00a0€'].filter(Boolean).map(esc).join(', ')}</span><button type="button" id="corr" data-f="va" data-v="verif">Corriger</button></div>${S.brut&&!S.exact?'<p class="note">Lu sur votre photo : comparez avec votre facture.</p>':''}${l.length?`<ul class="off">${l.map(i=>{const o=L[i],[t,ok]=q(o),d=limite(o,S.f.date);return `<li><p><b>${esc(o.marque)}</b></p><p class="m">${esc(mont(o))}</p><p>${esc(o.produit)}</p><p class="etat ${ok?'ok':''}" style="margin-top:8px">${t}</p>${d?`<p>Demande jusqu'au ${fr(d)}</p>`:''}${ok?`<button class="cta" type="button" id="o${i}" data-f="choisis" data-v="${i}">C'est mon produit</button>`:''}</li>`}).join('')}</ul>`:`<div class="vide"><h3>Rien pour cet achat aujourd'hui</h3><p>Vérifiez que la marque est bien écrite. ${L.length} offres sont dans la liste.</p></div>`}`},
-dossier(){const a=cour();if(!a){S.ecran='accueil';return V.accueil()}const o=a.o,f=a.f,d=limite(o,f.date),li=[['Produit',f.produit],['Magasin',f.magasin],["Date d'achat",f.date?lu(f.date).toLocaleDateString('fr-FR'):''],['Total payé',f.prix&&f.prix+' €'],...CH.map(([k,t])=>[t,infos[k]])].filter(x=>x[1]),x=d&&!a.envoye&&rappel(d);
-return ret+`<div class="offre" style="margin-top:0"><p>${esc(o.marque)} rembourse</p><p class="m" style="font-size:42px">${esc(mont(o))}</p><p>${d?`<b>${reste(d)}</b>, demande jusqu'au ${fr(d)}`:'Date limite à vérifier sur la page'}</p></div>${x?`<h3>Me le rappeler le ${lu(x).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</h3><div class="agenda">${!dansCadre||dl?'<button type="button" id="ics" data-f="ics">Mon agenda</button>':''}<a id="gcal" href="${esc(google(o,d))}" target="_blank" rel="noopener">Google Agenda</a></div>`:''}
-<h3>À préparer</h3><div class="coche">${PIECES.map((p,i)=>`<label><input type="checkbox" id="p${i}" data-p="${i}" ${a.p[i]?'checked':''}>${p}</label>`).join('')}</div><p class="note">Pièces souvent demandées. La liste exacte est sur la page de l'offre.</p>
-<h3>Réponses à recopier</h3><ul class="copie">${li.map(([t,v],i)=>`<li><span><small>${t}</small><b>${esc(v)}</b></span><button type="button" id="k${i}" data-f="copie" data-v="${esc(v)}" aria-label="Copier ${t}">Copier</button></li>`).join('')}</ul>${aInfos()?'':'<button class="cta" type="button" id="versinfos" data-f="va" data-v="infos">Remplir mes infos une fois</button>'}<button class="second" type="button" id="tout" data-f="tout">Tout copier</button>${mode(o.marque)==='main'?'<p class="info">Le règlement de cette marque encadre les demandes automatisées. Recopiez et envoyez vous-même.</p>':!S.ext?'':'<button class="second ordi" type="button" id="ext" data-f="ext">Copier pour l\'extension</button>'}<p class="note" role="status" id="msg">${esc(S.msg)}</p>
-<a class="cta jaune" id="lien" href="${esc(/^https:\/\//.test(o.source)?o.source:'#')}" target="_blank" rel="noopener">Ouvrir la page de l'offre</a><button class="second" type="button" id="env" data-f="envoye">${a.envoye?"Annuler : pas encore envoyée":"J'ai envoyé ma demande"}</button><button class="second" type="button" id="sup" data-f="supprime">Supprimer cet achat</button>`},
-reglages(){return `<h2>Paramètres</h2><ul class="regl"><li><button type="button" role="switch" id="r-garde" aria-checked="${S.garde}" data-f="garder"><span><b>Garder mes achats</b><small>Sur cet appareil seulement. Désactivé, ils disparaissent quand vous fermez la page.</small></span><i></i></button></li><li class="ordi"><button type="button" role="switch" id="r-ext" aria-checked="${!!S.ext}" data-f="avecExt"><span><b>J'utilise l'extension</b><small>Version d'essai pour ordinateur. Ajoute un bouton « Copier pour l'extension » dans vos dossiers.</small></span><i></i></button></li><li><button type="button" role="switch" id="r-mail" aria-checked="false" aria-disabled="true" data-f="rien"><span><b>Lire mes mails de commande</b><small>Prévu plus tard. Pour l'instant, collez le texte du mail.</small></span><i></i></button></li></ul><button class="cta" type="button" id="mesinfos" data-f="va" data-v="infos">${aInfos()?'Modifier mes infos':'Remplir mes infos'}</button>${installe?'<button class="second" type="button" id="inst" data-f="installe">Installer Henkin sur cet appareil</button>':''}<button class="second" type="button" id="efface" data-f="efface">Effacer tous mes achats</button><p class="note" role="status">${esc(S.msg)}</p>${dansCadre?'':'<p class="note"><a href="../mentions.html">Mentions et données personnelles</a></p>'}`}};
-let av='';
-function rendu(){const id=document.activeElement?.id,k=S.ecran+S.ouvert;$('vue').innerHTML=V[S.ecran]();if(k!==av)$('vue').scrollTop=0;
- $('nav').innerHTML=[['accueil','Achats','M4 8h16l-1.5 12h-13zM8 8a4 4 0 0 1 8 0'],['reglages','Paramètres','M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5']].map(([v,t,d])=>`<button type="button" id="n-${v}" data-f="va" data-v="${v}" ${(S.ecran==='reglages')===(v==='reglages')?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${t}</button>`).join('');
- const e=id&&$(id);if(e)e.focus({preventScroll:true});else if(av&&k!==av)$('vue').focus({preventScroll:true});av=k}
-function recu(t,exact){t=t.replace(/\r\n?/g,'\n');S.brut=t;S.exact=exact;S.f={...vide(),...Lecture.analyse(t,L,AUJ())};S.lu=S.f.produit;S.err=Lecture.norme(t).length<12?"Presque rien n'a été lu. Reprenez la photo à plat et de près, ou remplissez à la main.":'';S.ecran='verif';if(!S.err&&S.f.produit&&S.f.date)F.cherche()}
-const copie=(t,ok)=>navigator.clipboard.writeText(t).then(()=>S.msg=ok,()=>S.msg='Copie impossible ici, sélectionnez le texte.').then(()=>{if($('msg'))$('msg').textContent=S.msg});
-async function lire(f){const n=++tour;if(image)URL.revokeObjectURL(image);image='';S.err='';S.ecran='lecture';rendu();
- try{const r=await Lecture.lis(f,p=>{if(n===tour&&$('jauge')){$('phase').textContent='Lecture du texte';$('jauge').style.width=Math.max(4,p*100)+'%'}});if(n!==tour)return;if(f.type.startsWith('image/'))image=URL.createObjectURL(f);recu(r.t,r.exact)}
- catch(e){console.error(e);if(n!==tour)return;S.err="Ce fichier n'a pas pu être lu. Collez le texte ou remplissez à la main.";S.ecran='accueil'}rendu()}
-const MAILS={mail:"Boutique Exemple\nMerci pour votre commande\nCommande du 28 décembre 2026\n1 x Perceuse visseuse Ryobi ONE+ 18V   189,00 €\nLivraison 0,00 €\nTotal TTC 189,00 €\nLivraison prévue le 3 janvier 2027",rien:"Boutique Exemple\nCommande du 28 décembre 2026\n1 x Câble USB-C 2 m   9,90 €\nTotal TTC 9,90 €"};
-const F={
-va(v){tour++;S.ecran=v;S.err='';S.msg='';if(v!=='infos')brouillon=null;if(v==='accueil'){image='';S.ouvert=0}},annule(){tour++;S.ecran='accueil'},rien(){},
-main(){S.f=vide();S.brut='';image='';S.ecran='verif'},
-lireTexte(){if(S.texte.trim()){image='';recu(S.texte,true);S.texte=''}},
-async exemple(v){if(MAILS[v]){tour++;image='';recu(MAILS[v],true);return}const n=v==='pdf'?'exemple-facture.pdf':'exemple-ticket.jpg',g=++tour;S.ecran='lecture';rendu();try{const b=await (await fetch(n)).blob();if(g===tour)lire(new File([b],n,{type:v==='pdf'?'application/pdf':'image/jpeg'}))}catch{S.err="L'exemple n'a pas pu être chargé.";S.ecran='accueil';rendu()}},
-cherche(){if(!S.f.produit.trim()&&!S.brut){S.err='Indiquez au moins la marque et le produit.';return}S.err='';const a=Lecture.offres(S.f.produit,L,AUJ()),b=S.brut&&S.f.produit===S.lu?Lecture.offres(S.brut,L,AUJ()):[];S.res=[...new Set([...a,...b].map(x=>x.i))].slice(0,6);S.ecran='offres'},
-choisis(i){const a={id:++S.n,o:{...L[i]},f:{...S.f},p:[!!S.brut,false,false],envoye:false};S.achats.unshift(a);S.ouvert=a.id;S.ecran='dossier';S.msg='';garde()},
-ouvre(v){S.ouvert=+v;S.ecran='dossier';S.msg=''},
-copie(v){copie(v,`Copié : ${v}`)},
-tout(){copie([...document.querySelectorAll('.copie li')].map(l=>l.querySelector('small').textContent+' : '+l.querySelector('b').textContent).join('\n'),'Tout est copié.')},
-ext(){const a=cour();copie('HENKIN1:'+JSON.stringify({marque:a.o.marque,produit:a.f.produit,magasin:a.f.magasin,date:a.f.date,prix:a.f.prix,...infos}),"Copié. Ouvrez l'extension Henkin sur la page de la marque et collez.")},
-async ics(){const a=cour(),t=ics(a.o,limite(a.o,a.f.date)),n='rappel-henkin.ics';try{if(dl)await dl.save({filename:n,data:t});else{const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)}S.msg='Ouvrez le fichier pour ajouter le rappel.'}catch{S.msg="Le rappel n'a pas été enregistré."}if($('msg'))$('msg').textContent=S.msg},
-okinfos(){const b=brouillon||infos,n={};for(const[k]of CH)if((b[k]||'').trim())n[k]=b[k].trim();infos=n;brouillon=null;try{localStorage.setItem(INF,JSON.stringify(infos));S.msg='Infos enregistrées.'}catch{S.msg='Infos gardées jusqu\'à la fermeture de la page.'}if(cour())S.ecran='dossier'},
-supinfos(){infos={};brouillon=null;try{localStorage.removeItem(INF)}catch{}S.msg='Vos infos sont effacées.'},
-async installe(){const i=installe;installe=null;await i.prompt()},
-envoye(){const a=cour();a.envoye=!a.envoye;garde()},supprime(){S.achats=S.achats.filter(a=>a.id!==S.ouvert);S.ecran='accueil';garde()},
-avecExt(){S.ext=!S.ext;try{S.ext?localStorage.setItem('henkin-ext','1'):localStorage.removeItem('henkin-ext')}catch{}},
-garder(){S.garde=!S.garde;S.msg='';garde()},efface(){S.achats=[];garde();S.msg='Tous vos achats sont effacés.'}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F[b.dataset.f](b.dataset.v);rendu();if(b.dataset.f==='exemple')document.querySelector('.tel').scrollIntoView({block:'nearest'})});
-document.addEventListener('input',e=>{const c=e.target.dataset;if(c.c==='texte')S.texte=e.target.value;else if(c.i)(brouillon??={...infos})[c.i]=e.target.value;else if(c.c)S.f[c.c]=e.target.value;else if(c.p){cour().p[c.p]=e.target.checked;garde()}});
-document.addEventListener('change',e=>{if(e.target.id==='fichier'&&e.target.files[0])lire(e.target.files[0])});
-/* coller une image ou un texte, glisser un fichier */
-const bon=f=>f&&/^image\/|pdf$/.test(f.type);
-document.addEventListener('paste',e=>{if(e.target.closest?.('input,textarea'))return;const f=[...e.clipboardData.files].find(bon),t=e.clipboardData.getData('text/plain');if(f)lire(f);else if(t.trim().length>20){image='';recu(t,true);rendu()}});
-document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].find(bon);if(f)lire(f)});
-/* site installé : réception par « Partager » (Android) */
-async function partage(){if(!new URLSearchParams(location.search).has('partage'))return;history.replaceState(null,'',location.pathname);
- try{const c=await caches.open('henkin-partage'),f=await c.match('fichier'),t=await c.match('texte');await caches.delete('henkin-partage');
-  if(f){const b=await f.blob();lire(new File([b],decodeURIComponent(f.headers.get('x-nom')||'facture'),{type:b.type}))}else if(t){image='';recu(await t.text(),true);rendu()}else{S.err="Rien n'a été reçu. Ajoutez la facture ici.";rendu()}}catch{S.err="Le partage n'a pas marché. Ajoutez la facture ici.";rendu()}}
-if(!dansCadre&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);navigator.serviceWorker.register('sw.js').catch(()=>{});
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();installe=e;if(S.ecran==='reglages')rendu()})}
-if(dansCadre)window.claude?.use?.('downloads').then(d=>{if(d){dl=d;if(S.ecran==='dossier')rendu()}}).catch(()=>{});
-$('raz').addEventListener('click',()=>{tour++;const g=S.garde;if(!g)S=neuf();else{S.ecran='accueil'}image='';rendu()});
-const go=d=>{try{const g=JSON.parse(localStorage.getItem(CLE));if(g){S.garde=true;S.achats=g.achats;S.n=g.n}}catch{}
- if(d&&d.f&&Array.isArray(d.achats)){S={...neuf(),...d};if(S.ecran==='lecture')S.ecran='accueil'}try{S.ext=!!localStorage.getItem('henkin-ext')}catch{}rendu();partage()};
-const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(go):go(h?.data);
-}
-</script>
+<script src="appli.js"></script>
 </body>
 </html>
