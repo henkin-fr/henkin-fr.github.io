@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henkin-fr.github.io/sitemap.xml
