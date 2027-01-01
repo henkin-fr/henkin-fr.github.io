@@ -9,25 +9,32 @@ const O=(Array.isArray(window.OFFRES)?window.OFFRES:[]).filter(bonne).filter(o=>
 const fr=(s,an)=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:an||s.slice(0,4)!==AUJ.slice(0,4)?'numeric':undefined}).replace(/^1 /,'1er ');
 const val=o=>parseFloat(o.montant.replace('~',''))*(o.montant.includes('%')?.1:1),tri=l=>[...l].sort((a,b)=>(b.au>=AUJ)-(a.au>=AUJ)||val(b)-val(a));
 const quand=o=>o.au<AUJ?`Déjà acheté ? Demande jusqu’au ${fr(o.dossier)}`:o.du>AUJ?`Achats dès le ${fr(o.du)}`:`Achats jusqu’au ${fr(o.au)}`;
-const mt=o=>`<strong>${o.montant[0]==='~'?"<small>jusqu’à</small>":''}${esc(o.montant.replace('~','').replace(' ','\u00a0'))}</strong>`;
+const net=o=>esc(o.montant.replace('~','').replace(' ','\u00a0')),mt=o=>`<strong>${o.montant[0]==='~'?'<small>jusqu’à</small> ':''}${net(o)}</strong>`;
+const dessin=k=>`<svg viewBox="0 0 120 120" aria-hidden="true">${DESSIN[k]||DESSIN.courses}</svg>`,motif=o=>dessin(motifDe(o)||o.rayon);
+const lien=o=>`href="${esc(o.source)}" target="_blank" rel="noopener"`;
 let moteur=null;try{moteur=moteurHenkin(O)}catch(e){console.error(e)}
-let mot='',ray='',tout=false,avant='';
-/* sans recherche : la meilleure offre de cinq rayons différents */
-const vitrine=()=>['linge','tele','brico','cuisine','tel'].map(k=>tri(O.filter(o=>o.rayon===k&&!(o.du>AUJ)&&o.au>=AUJ))[0]).filter(Boolean);
-function montre(){const q=mot.trim(),r=q&&moteur?moteur.cherche(q):null,trouve=r?tri(r.offres.map(i=>O[i])):[];
- const t=q?trouve.slice(0,4):vitrine(),cle=t.map(o=>o.source).join();
- $('ticket').innerHTML=`<header><b>${q?(r?.faute?esc(r.texte):esc(q)):'Offres du moment'}</b>${jourOk(window.OFFRES_MAJ||'-')?'Liste relevée le '+fr(OFFRES_MAJ,1):''}</header>`+(t.length?`<ul>${t.map(o=>`<li><b>${esc(o.marque)}</b>${mt(o)}<p>${esc(o.produit.split('. ')[0])}<br>${quand(o)}</p></li>`).join('')}</ul>`:`<p class="vide">Rien de repéré pour cet achat.<br>Essayez la marque seule, ou un mot plus simple.<br><a href="appli/#envie=${encodeURIComponent(q)}">Ajouter à « Je veux acheter »</a></p>`)+`<footer>${!q||trouve.length?`<a href="#offres">${q?(trouve.length>1?`Voir les ${trouve.length} offres`:"Voir l’offre"):`Voir les ${O.length} offres`}</a>`:''}<p>Certains modèles seulement. Le règlement de la marque fait foi.</p></footer>`;
- if(cle!==avant&&avant!==''){const s=$('sort');s.classList.remove('imprime');void s.offsetWidth;s.classList.add('imprime')}avant=cle||'-';
+let mot='',ray='',tout=false,ouvert=false;
+const carte=o=>`<li><a ${lien(o)}><span class="vue">${motif(o)}</span><b>${esc(o.marque)}</b><span class="quoi">${esc(o.produit)}</span>${mt(o)}<span class="quand">${quand(o)}</span></a></li>`;
+/* trois vraies offres du moment, dans trois rayons */
+const vus={tele:'tele',linge:'',cuisine:'cuisine'};
+const scene=['tele','linge','cuisine','brico','tel','courses'].map(k=>tri(O.filter(o=>o.rayon===k&&!(o.du>AUJ)&&o.au>=AUJ&&(!vus[k]||(motifDe(o)||o.rayon)===vus[k])))[0]).filter(Boolean).slice(0,3);
+$('scene').innerHTML=scene.map(o=>`<a ${lien(o)}>${motif(o)}<span><em>${esc(o.marque)} </em><b>${o.montant[0]==='~'?'jusqu’à ':''}${net(o)}</b></span></a>`).join('');
+function montre(){const q=mot.trim(),r=q&&moteur?moteur.cherche(q):null,trouve=r?tri(r.offres.map(i=>O[i])):[],t=$('ticket');
+ t.hidden=!q||!ouvert;
+ t.innerHTML=!q?'':trouve.length?`<ul>${trouve.slice(0,4).map(o=>`<li><a ${lien(o)}>${motif(o)}<span><b>${esc(o.marque)}</b><span>${esc(o.produit.split('. ')[0])}</span><span>${quand(o)}</span></span>${mt(o)}</a></li>`).join('')}</ul><a class="suite" href="#offres">${trouve.length>1?`Voir les ${trouve.length} offres`:'Voir l’offre'}</a>`:`<p>Rien de repéré pour cet achat. Essayez la marque seule, ou un mot plus simple.<br><a href="appli/#envie=${encodeURIComponent(q)}">Ajouter à « Je veux acheter »</a></p>`;
  $('pistes').innerHTML=(q.length>1?(moteur?.propose(q,4)||[]):['Lave-linge','Téléphone','Machine à café','Couches']).map(x=>`<button type="button" data-m="${esc(x)}">${esc(x)}</button>`).join('');
- const l=q?trouve:tri(O.filter(o=>!ray||o.rayon===ray)),vu=tout?l:l.slice(0,innerWidth<820?6:10);
+ const l=q?trouve:tri(O.filter(o=>!ray||o.rayon===ray)),vu=tout?l:l.slice(0,innerWidth<=620?6:innerWidth<=1000?9:8);
  document.querySelectorAll('#rayons button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.k===ray));
- $('dit').innerHTML=q?`<p class="mene">${r?.mot?esc(r.mot):l.length?`Résultats pour « ${esc(r?.faute?r.texte:q)} »`:`Aucune offre pour « ${esc(q)} » en ce moment.`}</p>`:'';
- $('liste').innerHTML=vu.map(o=>`<li><a href="${esc(o.source)}" target="_blank" rel="noopener"><span><b>${esc(o.marque)}</b><span>${esc(o.produit)}</span><span>${quand(o)}</span></span>${mt(o)}</a></li>`).join('');
- $('plus').innerHTML=(l.length>vu.length?`<button class="bouton" type="button" id="suite">Afficher les ${l.length} offres</button>`:'')+`<p>Chaque ligne ouvre la page où l’offre a été relevée.</p>`}
-$('rayons').innerHTML=Object.entries(RAY).map(([k,t])=>`<button type="button" class="r-${k}" data-k="${k}"><svg viewBox="0 0 120 120" aria-hidden="true">${DESSIN[k]}</svg><span>${t}</span></button>`).join('');
-let frappe=0;$('mot').addEventListener('input',e=>{mot=e.target.value.slice(0,60);tout=false;clearTimeout(frappe);frappe=setTimeout(montre,180)});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){mot=$('mot').value=b.dataset.m;tout=false}else if(b.dataset.k){ray=ray===b.dataset.k&&!mot?'':b.dataset.k;mot=$('mot').value='';tout=false}else if(b.id==='suite')tout=true;else return;montre()});
-const papier='<path d="M22 8h76v104l-9.5-7-9.5 7-9.5-7-9.5 7-9.5-7-9.5 7-9.5-7-9.5 7Z" fill="#fff" stroke="#4a03b8" stroke-width="6" stroke-linejoin="round"/><path d="M38 32h30M38 50h44" stroke="#4a03b8" stroke-width="7" stroke-linecap="round"/><path d="M38 70h44" stroke="#ff7a2e" stroke-width="12" stroke-linecap="round"/>',envoi='<path d="M8 56 112 12 82 108 54 74Z" fill="#fff" stroke="#4a03b8" stroke-width="6" stroke-linejoin="round"/><path d="M54 74 112 12 48 98Z" fill="#ff7a2e" stroke="#4a03b8" stroke-width="6" stroke-linejoin="round"/>',piece='<circle cx="60" cy="60" r="48" fill="#fff" stroke="#4a03b8" stroke-width="6"/><circle cx="60" cy="60" r="35" fill="#ff7a2e"/><path d="M76 45a20 20 0 1 0 0 30M36 55h28M36 66h26" fill="none" stroke="#4a03b8" stroke-width="7" stroke-linecap="round"/>';
-document.querySelectorAll('#roles li').forEach((l,i)=>l.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 120 120" aria-hidden="true">${[papier,envoi,piece][i]}</svg>`));
+ $('dit').innerHTML=q?`<p class="mene">${r?.mot?esc(r.mot):l.length?`Résultats pour « ${esc(r?.faute?r.texte:q)} »`:`Aucune offre pour « ${esc(q)} » en ce moment.`}</p>`:!l.length?'<p class="mene">Aucune offre repérée dans ce rayon en ce moment.</p>':'';
+ $('liste').innerHTML=vu.map(carte).join('');
+ $('plus').innerHTML=(l.length>vu.length?`<button class="bouton ligne" type="button" id="suite">Afficher les ${l.length} offres</button>`:'')+`<p>${jourOk(window.OFFRES_MAJ||'-')?`Liste relevée le ${fr(OFFRES_MAJ,1)}. `:''}Chaque offre ouvre la page où elle a été relevée. Certains modèles seulement, le règlement de la marque fait foi.</p>`}
+$('rayons').innerHTML=Object.entries(RAY).map(([k,t])=>`<button type="button" data-k="${k}"><i>${dessin(k)}</i><span>${t}</span></button>`).join('');
+const ferme=()=>{ouvert=false;$('ticket').hidden=true},descend=()=>{ferme();if(mot.trim())$('offres').querySelector('.bloc').scrollIntoView()};
+let frappe=0;$('mot').addEventListener('input',e=>{mot=e.target.value.slice(0,60);tout=false;ouvert=true;clearTimeout(frappe);frappe=setTimeout(montre,180)});
+$('mot').addEventListener('focus',()=>{if(mot.trim()){ouvert=true;montre()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ferme();else if(e.key==='Enter'&&e.target===$('mot')){clearTimeout(frappe);montre();descend()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!e.target.closest('#case,#pistes')||e.target.closest('.suite'))ferme();const d=document.querySelector('.tiroir');if(d?.open&&!e.target.closest('summary'))d.open=false;
+ if(!b)return;if(b.id==='ok'){if(mot.trim()){montre();descend()}else $('mot').focus();return}
+ if(b.dataset.m){mot=$('mot').value=b.dataset.m;tout=false;ouvert=true}else if(b.dataset.k){ray=ray===b.dataset.k&&!mot?'':b.dataset.k;mot=$('mot').value='';tout=false}else if(b.id==='suite')tout=true;else return;montre()});
 montre();
 }

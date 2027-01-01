@@ -1,5 +1,5 @@
 /* Henkin : fonctionne hors ligne et reçoit les factures partagées. Rien n'est envoyé ailleurs. */
-const V='henkin-appli-10',LOURDS=/\/(ocr|ocr-worker|ocr-coeur|pdf|pdf-worker)\.js$|\/ocr-fra\.json$|\.woff2$/;
+const V='henkin-appli-11',LOURDS=/\/(ocr|ocr-worker|ocr-coeur|pdf|pdf-worker)\.js$|\/ocr-fra\.json$|\.woff2$/;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./','style.css','appli.js','lecture.js','moteur.js','dessins.js','offres.js','icone.svg','texte.woff2','titre.woff2'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('henkin-appli-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function recoit(r){const c=await caches.open('henkin-partage');for(const k of await c.keys())await c.delete(k);
