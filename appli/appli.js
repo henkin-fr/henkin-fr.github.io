@@ -237,6 +237,7 @@ ajouter() {
 coller() { return sous('Mail de commande') + `<div class="page"><div class="etroit"><label class="champ" style="margin-top:4px"><span>Texte du mail</span><textarea id="texte" data-c="texte" placeholder="Commande du…">${esc(S.texte)}</textarea></label>${erreur()}<div class="boutons"><button class="bouton" type="button" id="lire" data-f="lireTexte">Chercher une offre</button></div></div></div>`; },
 lecture() { return `<div class="page lecture"><div class="papier"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M10 6h100v134l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8z" fill="#ece6ff"/><path d="M26 30h40M26 52h68M26 70h68M26 88h46M26 110h68" stroke="#4a03b8" stroke-width="6" stroke-linecap="round"/></svg></div><h1>Lecture de la facture</h1><p class="doux" id="phase" style="margin-top:8px">La première fois, environ 6 Mo à charger.</p><div class="barre"><i id="jauge"></i></div><button class="lien" type="button" id="annule" data-f="annule">Annuler</button></div>`; },
 verif() {
+  if (S.doute) return sous('Facture non reconnue') + `<div class="page"><div class="etroit">${image ? `<img class="apercu" src="${image}" alt="L’image choisie">` : ''}<p class="note erreur" role="alert"><b>Henkin ne reconnaît pas une facture ici.</b> Il faut voir le magasin, la date, le produit et le prix. Rien n’a été enregistré.</p><p class="doux" style="margin-top:12px">${image ? 'Si c’est bien un ticket, reprenez la photo à plat, de près et avec de la lumière.' : 'Si c’est bien un achat, vérifiez le fichier ou le texte choisi.'}</p><div class="boutons"><button class="bouton" type="button" id="autre" data-f="autre">Choisir une autre facture</button><button class="bouton clair" type="button" id="forcer" data-f="forcer">Remplir moi-même</button></div></div></div>`;
   const c = (k, t, x = '') => `<label class="champ"><span>${t}${S.brut && !S.f[k] ? '<em>non trouvé</em>' : ''}</span><input id="c-${k}" data-c="${k}" value="${esc(S.f[k])}" class="${S.brut && !S.f[k] ? 'abs' : ''}" autocomplete="off" ${x}></label>`;
   return sous(S.brut ? 'Vérifiez votre achat' : 'Votre achat') + `<div class="page"><div class="etroit">${image ? `<img class="apercu" src="${image}" alt="Votre facture">` : ''}${S.brut ? `<p class="doux">${S.exact ? 'Texte récupéré directement. Corrigez si besoin.' : 'Une photo peut être mal lue. Comparez avec votre facture.'}</p>` : ''}${c('produit', 'Produit et marque')}${c('magasin', 'Magasin')}<div class="deux">${c('date', "Date d’achat", `type="date" max="${AUJ()}"`)}${c('prix', 'Total payé (€)', 'inputmode="decimal"')}</div>${erreur()}<div class="boutons"><button class="bouton" type="button" id="cherche" data-f="cherche">${S.corrige ? 'Enregistrer' : 'Chercher une offre'}</button></div></div></div>`;
 },
@@ -245,7 +246,7 @@ resultats() {
   const q = o => { const d = S.f.date; return !d ? ["Date d’achat à préciser", 0] : (o.du && d < o.du) || d > o.au ? [`Hors dates : achat ${o.du ? 'du ' + fr(o.du) + ' au ' : "jusqu’au "}${fr(o.au)}`, 0] : limite(o, d) && limite(o, d) < AUJ() ? ['Délai de demande dépassé', 0] : ["Votre date d’achat correspond", 1]; };
   const deja = i => S.achats.some(a => !a.ex && cleO(a.o) === cleO(L[i]));
   return sous(l.length ? (l.length > 1 ? l.length + ' offres à vérifier' : 'Une offre à vérifier') : 'Aucune offre trouvée') + `<div class="page"><div class="etroit"><div class="resume"><span><b>${esc(S.f.produit || 'Produit non trouvé')}</b><span class="doux">${[S.f.magasin, S.f.date ? 'acheté le ' + court(S.f.date) : 'date non trouvée', S.f.prix && S.f.prix + '\u00a0€'].filter(Boolean).map(esc).join(', ')}</span></span><button class="lien" type="button" id="corr" data-f="va" data-v="verif">Corriger</button></div>${S.brut && !S.exact ? '<p class="note">Lu sur votre photo : comparez avec votre facture.</p>' : ''}
-  ${l.length ? `<ul class="props">${l.map(i => { const o = L[i], [t, ok] = q(o), d = limite(o, S.f.date); return `<li><div class="haut">${tuile(o)}<div><span>${esc(o.marque)}${max(o) ? ", jusqu’à" : ''}</span><strong>${net(o)}</strong></div></div><div class="corps"><p>${esc(o.produit)}</p><p class="${ok ? 'bon' : 'non'}">${t}</p>${d ? `<p class="doux">Demande jusqu’au ${fr(d)}</p>` : ''}${deja(i) ? '<p class="note">Vous avez déjà un dossier pour cette offre. Vérifiez la limite par foyer dans le règlement avant d’en faire un autre.</p>' : ''}</div>${ok ? `<button class="bouton" type="button" id="o${i}" data-f="choisis" data-v="${i}">C’est mon produit</button>` : ''}</li>`; }).join('')}</ul>` : `<div class="rien">${dessin('courses')}<h2>Rien pour cet achat aujourd’hui</h2><p>Vérifiez que la marque est bien écrite. ${ouvertes.length} offres sont dans la liste.</p><button class="bouton clair" type="button" id="versof" data-f="va" data-v="offres">Voir toutes les offres</button></div>`}</div></div>`;
+  ${l.length ? `<ul class="props">${l.map(i => { const o = L[i], [t, ok] = q(o), d = limite(o, S.f.date); return `<li><div class="haut">${tuile(o)}<div><span>${esc(o.marque)}${max(o) ? ", jusqu’à" : ''}</span><strong>${net(o)}</strong></div></div><div class="corps">${S.lignes?.[i] && S.lignes[i] !== S.f.produit ? `<p><b>${esc(S.lignes[i])}</b></p>` : ''}<p>${esc(o.produit)}</p><p class="${ok ? 'bon' : 'non'}">${t}</p>${S.autre?.includes(i) ? '<p class="note">Même marque, mais peut-être pas le même produit. Comparez avant de choisir.</p>' : ''}${d ? `<p class="doux">Demande jusqu’au ${fr(d)}</p>` : ''}${deja(i) ? '<p class="note">Vous avez déjà un dossier pour cette offre. Vérifiez la limite par foyer dans le règlement avant d’en faire un autre.</p>' : ''}</div>${ok ? `<button class="bouton" type="button" id="o${i}" data-f="choisis" data-v="${i}">C’est mon produit</button>` : ''}</li>`; }).join('')}</ul>` : `<div class="rien">${dessin('courses')}<h2>Rien pour cet achat aujourd’hui</h2><p>Vérifiez que la marque est bien écrite. ${ouvertes.length} offres sont dans la liste.</p><button class="bouton clair" type="button" id="versof" data-f="va" data-v="offres">Voir toutes les offres</button></div>`}</div></div>`;
 },
 dossiers() {
   const enc = tri2(S.achats.filter(a => !aRecu(a))).sort((a, b) => !!a.envoye - !!b.envoye), ter = S.achats.filter(aRecu), l = S.vus === 'encours' ? enc : ter;
@@ -319,10 +320,11 @@ function dit(t, defaire) { annuler = defaire || null; $('toast').innerHTML = `<s
 /* ---------- lecture des factures ---------- */
 function recu(t, exact) {
   S.corrige = 0;
-  t = t.replace(/\r\n?/g, '\n'); S.brut = t; S.exact = exact; S.f = { ...vide(), ...Lecture.analyse(t, L, AUJ()) }; S.lu = S.f.produit;
-  S.err = Lecture.norme(t).length < 12 ? "Presque rien n’a été lu. Reprenez la photo à plat et de près, ou remplissez à la main." : '';
+  t = t.replace(/\r\n?/g, '\n'); S.brut = t; S.exact = exact; S.lignes = {}; S.doute = !Lecture.facture(t, exact);
+  /* pas une facture : on le dit, et on ne devine ni produit, ni date, ni offre */
+  S.f = S.doute ? vide() : { ...vide(), ...Lecture.analyse(t, L, AUJ()) }; S.lu = S.f.produit; S.err = '';
   if (S.ecran === 'lecture') S.ecran = 'verif'; else vers('verif');
-  if (!S.err && S.f.produit && S.f.date) F.cherche();
+  if (!S.doute && S.f.produit && S.f.date) F.cherche();
 }
 const copie = (t, ok) => navigator.clipboard.writeText(t).then(() => dit(ok), () => dit('Copie impossible ici, sélectionnez le texte.'));
 async function lire(f) {
@@ -394,7 +396,9 @@ const F = {
   pasGuide() { S.pas++; }, revoirGuide() { S.pas = 0; vers('guide'); },
   finGuide(v) { try { localStorage.setItem(GUIDE, '1'); } catch {} S.pas = 0; S.ecran = 'accueil'; pile.length = 0; if (v) vers(v); },
   jai() { S.cible = S.offre; S.exemple = false; S.err = ''; vers('ajouter'); },
-  main() { S.corrige = 0; S.f = vide(); if (L[S.cible]) S.f.produit = L[S.cible].marque + ' '; S.brut = ''; image = ''; S.err = ''; vers('verif'); },
+  main() { S.corrige = 0; S.doute = false; S.f = vide(); if (L[S.cible]) S.f.produit = L[S.cible].marque + ' '; S.brut = ''; image = ''; S.err = ''; vers('verif'); },
+  autre() { S.doute = false; S.brut = ''; vers('ajouter'); },
+  forcer() { S.doute = false; S.brut = ''; S.f = vide(); if (L[S.cible]) S.f.produit = L[S.cible].marque + ' '; },
   lireTexte() { if (S.texte.trim()) { image = ''; recu(S.texte, true); S.texte = ''; } else S.err = 'Collez le texte du mail dans la case.'; },
   async exemple(v) {
     S.exemple = true; S.cible = -1; if (MAILS[v]) { tour++; image = ''; recu(MAILS[v](), true); return; }
@@ -404,11 +408,12 @@ const F = {
   cherche() {
     if (S.corrige) { const a = S.achats.find(a => a.id === S.corrige); S.corrige = 0; if (a) { a.f = { ...S.f, produit: S.f.produit.trim() }; garde(); dit('Achat corrigé.'); } return F.retour(); }
     if (!S.f.produit.trim() && !S.brut) { S.err = 'Indiquez au moins la marque et le produit.'; return; }
-    S.err = ''; const a = Lecture.offres(S.f.produit, L, AUJ()), b = S.brut && S.f.produit === S.lu ? Lecture.offres(S.brut, L, AUJ()) : [];
+    S.err = ''; const a = Lecture.offres(S.f.produit, L, AUJ(), true), b = S.brut && S.f.produit === S.lu ? Lecture.offres(S.brut, L, AUJ()) : [];
+    S.lignes = Object.fromEntries(b.map(x => [x.i, x.l])); S.autre = a.concat(b).filter(x => !x.c).map(x => x.i).filter(i => !a.concat(b).some(x => x.i === i && x.c));
     let l = [...new Set([...a, ...b].map(x => x.i))]; if (l.includes(S.cible)) l = [S.cible, ...l.filter(i => i !== S.cible)];
     S.res = l.slice(0, 6); if (S.brut && S.ecran === 'verif' && pile.at(-1)?.e !== 'resultats') { vers('resultats'); } else if (pile.at(-1)?.e === 'resultats') { pile.pop(); S.ecran = 'resultats'; } else vers('resultats');
   },
-  choisis(i) { const a = { id: ++S.n, o: { ...L[i] }, f: { ...S.f, produit: S.f.produit.trim() }, p: [!!S.brut, false, S.achats.some(a => a.p[2] && !a.ex && !a.qui), false], envoye: false }; if (S.exemple) a.ex = true; S.achats.unshift(a); if (!a.ex) S.envies = S.envies.filter(e => e.k ? e.k !== cleO(a.o) : !offresPour(e, true).includes(+i)); S.cible = -1; pile.length = 0; pile.push({ e: 'accueil', o: 0, f: -1, y: 0 }); S.ouvert = a.id; S.ecran = 'dossier'; pousse(); garde(); dit('Dossier créé.'); },
+  choisis(i) { const a = { id: ++S.n, o: { ...L[i] }, f: { ...S.f, produit: (S.lignes?.[i] || S.f.produit).trim() }, p: [!!S.brut, false, S.achats.some(a => a.p[2] && !a.ex && !a.qui), false], envoye: false }; if (S.exemple) a.ex = true; S.achats.unshift(a); if (!a.ex) S.envies = S.envies.filter(e => e.k ? e.k !== cleO(a.o) : !offresPour(e, true).includes(+i)); S.cible = -1; pile.length = 0; pile.push({ e: 'accueil', o: 0, f: -1, y: 0 }); S.ouvert = a.id; S.ecran = 'dossier'; pousse(); garde(); dit('Dossier créé.'); },
   ouvre(v) { pile.push({ ...etat(), y: scrollY }); S.ouvert = +v; S.err = ''; S.ecran = 'dossier'; pousse(); },
   copie(v) { copie(v, 'Copié : ' + v); },
   tout() { copie([...document.querySelectorAll('.copies li')].map(l => l.querySelector('small').textContent + ' : ' + l.querySelector('b').textContent).join('\n'), 'Tout est copié.'); },
@@ -421,7 +426,7 @@ const F = {
   supProche() { const g = S.famille; S.famille = g.filter(p => p.id !== S.qui); ecritFamille(); dit('Proche retiré.', () => { S.famille = g; ecritFamille(); }); return F.retour(); },
   pour(v) { const a = cour(); if (+v) a.qui = +v; else delete a.qui; garde(); },
   infosDossier() { S.qui = S.famille.some(p => p.id === cour().qui) ? cour().qui : 0; vers('infos'); },
-  corrige() { const a = cour(); S.f = { ...a.f }; S.brut = ''; image = ''; S.corrige = a.id; vers('verif'); },
+  corrige() { const a = cour(); S.doute = false; S.f = { ...a.f }; S.brut = ''; image = ''; S.corrige = a.id; vers('verif'); },
   fait1() { cour().p[1] = true; garde(); dit('Étiquette gardée.'); },
   relancer(v) { F.ouvre(v); vers('relance'); },
   copieRelance() { copie($('msg').value, 'Message copié.'); return false; },

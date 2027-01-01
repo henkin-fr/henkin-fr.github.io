@@ -169,3 +169,5 @@ body{display:grid;grid-template-columns:256px minmax(0,1fr);align-items:start}
 .agenda{max-width:420px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* le message ne bloque pas les boutons placés dessous, sauf son bouton Annuler */
+#toast,#toast.vu{pointer-events:none}#toast.vu button{pointer-events:auto}
