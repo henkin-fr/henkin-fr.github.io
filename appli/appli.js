@@ -95,7 +95,7 @@ let moteur = null; try { moteur = window.moteurHenkin(ouvertes.map(i => ({ marqu
 const tri = l => l.sort((a, b) => (L[a].au < AUJ()) - (L[b].au < AUJ()) || euros(L[b]) - euros(L[a]));
 /* offres apparues depuis la dernière visite : on compare à la liste déjà vue sur cet appareil */
 const bientotFini = i => L[i].au >= AUJ() && jours(L[i].au) <= 7 && !(L[i].du > AUJ());
-const cleO = o => { let h = 5381; for (const c of o.source + '|' + o.marque + '|' + o.montant) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const cleO = o => { if (o.cle) return o.cle; let h = 5381; for (const c of o.source + '|' + o.marque + '|' + o.montant) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
 let neuves = new Set(), depuis = '';
 function regarde() {
   const la = ouvertes.map(i => cleO(L[i])); let g = null; try { g = JSON.parse(localStorage.getItem(VUES)); } catch {}
@@ -105,9 +105,9 @@ function regarde() {
   g.vues = la; try { localStorage.setItem(VUES, JSON.stringify(g)); } catch {}
 }
 /* « Je veux acheter » : offres où l’achat est encore possible, seulement si le produit correspond vraiment */
-function offresPour(e) {
+function offresPour(e, finies) {
   let l; if (e.k) l = ouvertes.filter(i => cleO(L[i]) === e.k); else { const r = moteur?.cherche(e.t); l = r && r.sur && !r.restes.length ? r.offres.map(i => ouvertes[i]) : []; }
-  return tri(l.filter(i => L[i].au >= AUJ()));
+  return tri(l.filter(i => finies || L[i].au >= AUJ()));
 }
 function ligneEnvie(e) {
   const l = offresPour(e), m = Math.max(0, ...l.map(i => euros(L[i]))), o = L[l[0]], neuf = l.some(i => neuves.has(i));
@@ -408,7 +408,7 @@ const F = {
     let l = [...new Set([...a, ...b].map(x => x.i))]; if (l.includes(S.cible)) l = [S.cible, ...l.filter(i => i !== S.cible)];
     S.res = l.slice(0, 6); if (S.brut && S.ecran === 'verif' && pile.at(-1)?.e !== 'resultats') { vers('resultats'); } else if (pile.at(-1)?.e === 'resultats') { pile.pop(); S.ecran = 'resultats'; } else vers('resultats');
   },
-  choisis(i) { const a = { id: ++S.n, o: { ...L[i] }, f: { ...S.f, produit: S.f.produit.trim() }, p: [!!S.brut, false, S.achats.some(a => a.p[2] && !a.ex && !a.qui), false], envoye: false }; if (S.exemple) a.ex = true; S.achats.unshift(a); if (!a.ex) S.envies = S.envies.filter(e => e.k ? e.k !== cleO(a.o) : !offresPour(e).includes(+i)); S.cible = -1; pile.length = 0; pile.push({ e: 'accueil', o: 0, f: -1, y: 0 }); S.ouvert = a.id; S.ecran = 'dossier'; pousse(); garde(); dit('Dossier créé.'); },
+  choisis(i) { const a = { id: ++S.n, o: { ...L[i] }, f: { ...S.f, produit: S.f.produit.trim() }, p: [!!S.brut, false, S.achats.some(a => a.p[2] && !a.ex && !a.qui), false], envoye: false }; if (S.exemple) a.ex = true; S.achats.unshift(a); if (!a.ex) S.envies = S.envies.filter(e => e.k ? e.k !== cleO(a.o) : !offresPour(e, true).includes(+i)); S.cible = -1; pile.length = 0; pile.push({ e: 'accueil', o: 0, f: -1, y: 0 }); S.ouvert = a.id; S.ecran = 'dossier'; pousse(); garde(); dit('Dossier créé.'); },
   ouvre(v) { pile.push({ ...etat(), y: scrollY }); S.ouvert = +v; S.err = ''; S.ecran = 'dossier'; pousse(); },
   copie(v) { copie(v, 'Copié : ' + v); },
   tout() { copie([...document.querySelectorAll('.copies li')].map(l => l.querySelector('small').textContent + ' : ' + l.querySelector('b').textContent).join('\n'), 'Tout est copié.'); },
