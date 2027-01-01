@@ -29,7 +29,7 @@ function montre(){const q=mot.trim(),r=q&&moteur?moteur.cherche(q):null,trouve=r
  $('liste').innerHTML=vu.map(carte).join('');
  $('plus').innerHTML=(l.length>vu.length?`<button class="bouton ligne" type="button" id="suite">Afficher les ${l.length} offres</button>`:'')+`<p>${jourOk(window.OFFRES_MAJ||'-')?`Liste relevée le ${fr(OFFRES_MAJ,1)}. `:''}Chaque offre ouvre la page où elle a été relevée. Certains modèles seulement, le règlement de la marque fait foi.</p>`}
 $('rayons').innerHTML=Object.entries(RAY).map(([k,t])=>`<button type="button" data-k="${k}"><i>${dessin(k)}</i><span>${t}</span></button>`).join('');
-const ferme=()=>{ouvert=false;$('ticket').hidden=true},descend=()=>{ferme();if(mot.trim())$('offres').querySelector('.bloc').scrollIntoView()};
+const ferme=()=>{ouvert=false;const t=$('ticket');if(t)t.hidden=true},descend=()=>{ferme();if(mot.trim())$('offres').querySelector('.bloc').scrollIntoView()};
 let frappe=0;$('mot').addEventListener('input',e=>{mot=e.target.value.slice(0,60);tout=false;ouvert=true;clearTimeout(frappe);frappe=setTimeout(montre,180)});
 $('mot').addEventListener('focus',()=>{if(mot.trim()){ouvert=true;montre()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ferme();else if(e.key==='Enter'&&e.target===$('mot')){clearTimeout(frappe);montre();descend()}});
