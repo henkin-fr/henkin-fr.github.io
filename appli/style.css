@@ -110,6 +110,7 @@ li:last-child>.ligne{border-bottom:0}
 .auto{margin-top:6px}.auto li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;border-bottom:1px solid var(--trait);color:var(--ok);font-weight:600}.auto .non{color:var(--rouge)}.auto .i{stroke-width:2.8}
 .pourqui{margin-top:14px;font-weight:600}.pourqui [aria-pressed=true]{background:var(--pin)!important;color:#fff}
 #toile{display:block;width:min(100%,300px);height:auto;border-radius:22px;margin:6px auto 0}.reglages{margin-bottom:4px}
+.apres{margin:30px 0 4px}
 /* partager */
 .envoyer{background:var(--pin);color:#fff;border-radius:24px;padding:22px 18px 20px}.envoyer h2{font:800 23px/1.15 Titre,Arial,sans-serif;letter-spacing:-.025em}.envoyer>.petit{color:#dfd3fc}.envoyer :focus-visible{outline-color:#ffc021}
 .choix{display:grid;grid-template-columns:repeat(3,1fr);background:#38028f;border-radius:14px;padding:4px;margin-top:16px}.choix button{min-height:44px;border-radius:11px;text-align:center;font-weight:600;font-size:15px}.choix [aria-pressed=true]{background:#fff;color:var(--encre)}

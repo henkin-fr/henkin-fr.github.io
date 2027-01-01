@@ -140,15 +140,20 @@ const ligneFaire = a => {
 };
 const sansRappel = () => S.achats.filter(a => { const d = limite(a.o, a.f.date); return !a.envoye && !aRecu(a) && !a.rappel && d && rappel(d); });
 const gesteUnique = (id, i, t, d, f, v) => `<li><button class="ligne" type="button" id="${id}" data-f="${f}" data-v="${v}"><span class="tuile">${ic(i)}</span><span><b>${t}</b><small>${d}</small></span>${ic('droite')}</button></li>`;
+/* d’abord ce qu’on peut encore acheter, puis ce qui reste seulement à réclamer */
+function parAchat(l) {
+  const a = l.filter(i => L[i].au >= AUJ()), f = l.filter(i => L[i].au < AUJ()), u = x => x.length ? `<ul class="grille">${x.map(ligneOffre).join('')}</ul>` : '';
+  return u(a) + (f.length ? `<h2 class="apres">Achat terminé, demande encore possible</h2>${u(f)}` : '');
+}
 function listeOffres() {
   const q = S.mot.trim();
   if (q) {
     const r = moteur?.cherche(q), l = r ? r.offres.map(i => ouvertes[i]) : [];
     const dit = r?.faute ? `Résultats pour « ${esc(r.texte)} »` : r?.mot ? esc(r.mot) : '';
     const suivre = q.length > 2 && !S.envies.some(e => !e.k && Lecture.norme(e.t) === Lecture.norme(q)) ? `<button class="source suivre" type="button" id="suivre" data-f="suivre">${ic('cloche')}<span><b>Ajouter à « Je veux acheter »</b><small>Henkin revérifie à chaque ouverture.</small></span></button>` : '';
-    return (dit ? `<p class="note">${dit}</p>` : '') + (l.length ? `<ul class="grille">${l.map(ligneOffre).join('')}</ul>` : `<div class="rien">${dessin('courses')}<h2>Aucune offre pour « ${esc(q)} »</h2><p>Essayez la marque seule, ou un mot plus simple comme « lave-linge ».</p></div>`) + suivre;
+    return (dit ? `<p class="note">${dit}</p>` : '') + (l.length ? parAchat(l) : `<div class="rien">${dessin('courses')}<h2>Aucune offre pour « ${esc(q)} »</h2><p>Essayez la marque seule, ou un mot plus simple comme « lave-linge ».</p></div>`) + suivre;
   }
-  return `<ul class="grille">${tri(ouvertes.filter(i => !S.rayon || (S.rayon === 'neuves' ? neuves.has(i) : S.rayon === 'bientot' ? bientotFini(i) : L[i].rayon === S.rayon))).map(ligneOffre).join('')}</ul>`;
+  return parAchat(tri(ouvertes.filter(i => !S.rayon || (S.rayon === 'neuves' ? neuves.has(i) : S.rayon === 'bientot' ? bientotFini(i) : L[i].rayon === S.rayon))));
 }
 
 /* ---------- les écrans ---------- */
@@ -197,7 +202,7 @@ offre() {
   const o = L[S.offre]; if (!o) { S.ecran = 'offres'; return V.offres(); }
   return sous('Offre ' + esc(o.marque)) + `<div class="page cote fiche"><section><div class="fiche-haut r-${esc(o.rayon)}">${motif(o)}<p>${esc(o.marque)} rembourse${max(o) ? " jusqu’à" : ''}</p><p class="gros">${net(o)}</p><p>${esc(o.produit)}</p></div></section>
   <section><dl class="infos"><div><dt>Achat</dt><dd>${o.du ? `du ${fr(o.du)} au ${fr(o.au)}` : `jusqu’au ${fr(o.au)}`}</dd></div><div><dt>Demande</dt><dd>${o.dossier ? `jusqu’au ${fr(o.dossier)}` : "date à vérifier sur la page de l’offre"}</dd></div></dl><p class="petit doux" style="margin-top:12px">Vérifiez votre référence dans le règlement avant d’acheter. C’est la marque qui décide du remboursement.</p>
-  <div class="boutons">${o.du > AUJ() ? '' : '<button class="bouton" type="button" id="jai" data-f="jai">J’ai acheté ce produit</button>'}${o.au >= AUJ() ? (S.envies.some(e => e.k === cleO(o)) ? `<p class="calme">${ic('ok')}Dans « Je veux acheter »</p>` : '<button class="bouton jaune" type="button" id="veux" data-f="veux">Je veux l’acheter</button>') : ''}<div class="deux"><button class="bouton clair" type="button" id="pof" data-f="partageOffre" data-v="${S.offre}">${ic('partager')}Partager</button><a class="bouton clair" id="lien" href="${lienOffre(o)}" target="_blank" rel="noopener">Voir l’offre</a></div></div></section></div>`;
+  ${o.au < AUJ() ? `<p class="note">L’achat est terminé. Si vous avez déjà ce produit, la demande reste possible jusqu’au ${fr(o.dossier)}.</p>` : ''}<div class="boutons">${o.du > AUJ() ? '' : '<button class="bouton" type="button" id="jai" data-f="jai">J’ai acheté ce produit</button>'}${o.au >= AUJ() ? (S.envies.some(e => e.k === cleO(o)) ? `<p class="calme">${ic('ok')}Dans « Je veux acheter »</p>` : '<button class="bouton jaune" type="button" id="veux" data-f="veux">Je veux l’acheter</button>') : ''}<div class="deux"><button class="bouton clair" type="button" id="pof" data-f="partageOffre" data-v="${S.offre}">${ic('partager')}Partager</button><a class="bouton clair" id="lien" href="${lienOffre(o)}" target="_blank" rel="noopener">Voir l’offre</a></div></div></section></div>`;
 },
 partager() {
   const app = S.app || (iphone ? 'iphone' : android ? 'android' : 'ordi'), oui = i => L[i].au >= AUJ() && !(L[i].du > AUJ());
