@@ -37,13 +37,14 @@ const liste=l=>`<ul class="liste">${l.map(ligne).join('\n')}</ul>`;
 
 const nav=(r,sauf='')=>`<nav class="liens" aria-label="Offres par rayon et par marque"><h2>Voir aussi</h2><ul>${[...Object.values(RAY).map(x=>['offres/'+x[0]+'/',x[1]]),...Object.entries(MARQ).map(([n,u])=>['marques/'+u+'/',n]),['guides/demande-de-remboursement-odr/','Comment faire sa demande'],['guides/odr-refusee/','Demande refusée : que faire']].filter(x=>x[0]!==sauf).map(([u,t])=>`<li><a href="${r}${u}">${esc(t)}</a></li>`).join('')}</ul></nav>`;
 const ld=x=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...x}).replace(/</g,'\\u003c')}</script>`;
-const PIED=r=>`<footer class="pied"><div class="in"><a class="logo" href="${r}"><img src="${r}symbole.svg" alt="" width="575" height="428">Henkin</a><p>Henkin n’est lié à aucune des marques citées et ne garantit pas le remboursement : c’est la marque qui décide, selon son règlement.</p><a href="${r}mentions.html">Mentions légales</a></div></footer>`;
+const PIED=r=>`<footer class="pied"><div class="in"><a class="logo" href="${r}"><img src="${r}symbole.svg" alt="" width="575" height="428">Henkin</a><p>Henkin n’est lié à aucune des marques citées et ne garantit pas le remboursement : c’est la marque qui décide, selon son règlement.</p><a href="${r}mentions.html">Mentions légales et données personnelles</a></div></footer>`;
 const TETE=r=>`<header class="haut in"><a class="logo" href="${r}"><img src="${r}symbole.svg" alt="" width="575" height="428">Henkin</a><a href="${r}#offres">Offres</a><a href="${r}guides/demande-de-remboursement-odr/">Guide</a><a class="bouton" href="${r}appli/">Ouvrir l’appli</a></header>`;
 function page({url,titre,desc,h1,intro,corps,fil,index=true,type='website',plus=[]}){const r='../../';
  ecris(url+'index.html',`<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -69,10 +70,10 @@ ${PIED(r)}
 
 const urls=[];const ajoute=(u,d,ok=true)=>{if(ok)urls.push([u,d])};
 ajoute('',MAJ);
-const CACHE=`<script>{const n=new Date(),j=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');document.querySelectorAll('[data-fin]').forEach(l=>{if(l.dataset.fin<j)l.remove()});document.querySelectorAll('.liste').forEach(u=>{if(!u.children.length)u.outerHTML='<p>Plus aucune offre ici pour le moment.</p>'})}</script>`;
+const CACHE='<script src="../../pages.js"></script>';
 function offres({url,nom,l,titre,desc,h1,intro,quoi}){
  const ach=l.filter(o=>o.au>=MAJ),tard=l.filter(o=>o.au<MAJ);
- const corps=`<p class="maj">Liste relevée le ${fr(MAJ)}. Certains modèles seulement : le règlement de la marque fait foi.</p>
+ const corps=`<p class="maj">Liste relevée le ${fr(MAJ)}. Certains modèles seulement : le règlement de la marque fait foi. Offres classées par montant, sans aucune marque payante. <a href="../../mentions.html#classement">Comment la liste est faite</a></p>
 ${ach.length?`<h2>Offres en cours</h2>${liste(ach)}`:`<p>Aucune offre ${quoi} repérée en ce moment.</p>`}
 ${tard.length?`<h2>Déjà acheté ? Vous pouvez encore demander</h2><p>L’achat devait être fait avant ces dates, mais le dossier est encore accepté.</p>${liste(tard)}`:''}
 <section class="boite"><h2>Vous avez déjà la facture ?</h2><p>Prenez-la en photo dans l’appli : elle cherche l’offre, calcule la date limite et prépare votre dossier. C’est gratuit, sans compte, et la facture reste sur votre appareil.</p><p><a class="bouton" href="../../appli/">Ouvrir l’appli</a></p></section>${CACHE}`;

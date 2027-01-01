@@ -196,7 +196,7 @@ accueil() {
 offres() {
   return `${tete('Offres du moment')}<div class="page"><div class="cherche">${ic('loupe')}<input type="search" id="mot" data-c="mot" value="${esc(S.mot)}" placeholder="Produit ou marque" aria-label="Produit ou marque" autocomplete="off" enterkeyhint="search"></div>
   <div class="rayons" role="group" aria-label="Rayons">${[['', 'Tout'], ...(ouvertes.some(bientotFini) ? [['bientot', 'Bientôt fini']] : []), ...(neuves.size ? [['neuves', `Nouvelles (${neuves.size})`]] : []), ...Object.entries(RAYONS)].map(([k, t]) => `<button type="button" id="r-${k || 'tout'}" data-f="rayon" data-v="${k}" aria-pressed="${S.rayon === k && !S.mot}">${t}</button>`).join('')}</div><div id="listeof" style="margin-top:8px">${listeOffres()}</div>
-  <p class="petit doux" style="margin-top:16px">${window.OFFRES_MAJ ? 'Liste mise à jour le ' + fr(window.OFFRES_MAJ) + '. ' : ''}Certaines références seulement : le règlement de la marque fait foi.</p></div>`;
+  <p class="petit doux" style="margin-top:16px">${window.OFFRES_MAJ ? 'Liste mise à jour le ' + fr(window.OFFRES_MAJ) + '. ' : ''}Classées par montant, sans aucune marque payante, et la liste n’est pas complète. Certaines références seulement : le règlement de la marque fait foi.</p></div>`;
 },
 offre() {
   const o = L[S.offre]; if (!o) { S.ecran = 'offres'; return V.offres(); }
@@ -276,7 +276,7 @@ profil() {
   const r = (id, f, i, t, d, on) => `<button type="button" role="switch" id="${id}" aria-checked="${on}" data-f="${f}">${ic(i)}<span><b>${t}</b><small>${d}</small></span><i class="inter"></i></button>`;
   const b = (id, f, v, i, t, d) => `<button type="button" id="${id}" data-f="${f}" data-v="${v}">${ic(i)}<span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span>${ic('droite')}</button>`;
   const inst = autonome || dansCadre ? '' : installe ? `<li>${b('inst', 'installe', '', 'tel', "Installer l’appli", 'Gratuit, sans passer par un magasin')}</li>` : iphone ? `<li><button type="button" id="inst2" data-f="rien">${ic('tel')}<span><b>Installer l’appli</b><small>Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</small></span><span></span></button></li>` : '';
-  return `<header class="tete"><h1>${infos.prenom ? esc((infos.prenom + ' ' + (infos.nom || '')).trim()) : 'Profil'}</h1></header><div class="page"><div class="etroit"><ul class="reglages"><li>${b('mesinfos', 'va', 'infos', 'profil', 'Mes infos', aInfos() ? 'Remises dans chaque dossier' : 'À remplir une seule fois')}</li><li>${b('fam', 'va', 'famille', 'accueil', 'Ma famille', 'Gérer aussi les demandes d’un proche')}</li>${inst}<li>${r('r-garde', 'garder', 'garde', 'Garder mes dossiers', 'Sur cet appareil seulement. Désactivé, ils disparaissent quand vous fermez Henkin.', S.garde)}</li><li class="ordi" style="display:none">${r('r-ext', 'avecExt', 'ordi', "J’utilise l’extension", "Version d’essai. Ajoute un bouton dans vos dossiers.", S.ext)}</li>${dansCadre ? '' : `<li><a href="../mentions.html">${ic('livre')}<span><b>Mentions et données personnelles</b></span>${ic('droite')}</a></li>`}<li>${b('presente', 'revoirGuide', '', 'livre', 'Revoir la présentation', '')}</li><li>${b('efface', 'efface', '', 'poubelle', 'Effacer tous mes dossiers', '')}</li></ul><p class="petit doux" style="margin-top:18px">Pas de compte, donc pas de copie ailleurs : si vous changez de téléphone ou videz votre navigateur, vos dossiers ne suivent pas.</p></div></div>`;
+  return `<header class="tete"><h1>${infos.prenom ? esc((infos.prenom + ' ' + (infos.nom || '')).trim()) : 'Profil'}</h1></header><div class="page"><div class="etroit"><ul class="reglages"><li>${b('mesinfos', 'va', 'infos', 'profil', 'Mes infos', aInfos() ? 'Remises dans chaque dossier' : 'À remplir une seule fois')}</li><li>${b('fam', 'va', 'famille', 'accueil', 'Ma famille', 'Gérer aussi les demandes d’un proche')}</li>${inst}<li>${r('r-garde', 'garder', 'garde', 'Garder mes dossiers', 'Sur cet appareil seulement. Désactivé, ils disparaissent quand vous fermez Henkin.', S.garde)}</li><li class="ordi" style="display:none">${r('r-ext', 'avecExt', 'ordi', "J’utilise l’extension", "Version d’essai. Ajoute un bouton dans vos dossiers.", S.ext)}</li>${dansCadre ? '' : `<li><a href="../mentions.html">${ic('livre')}<span><b>Mentions et données personnelles</b></span>${ic('droite')}</a></li>`}<li>${b('presente', 'revoirGuide', '', 'livre', 'Revoir la présentation', '')}</li><li>${b('efface', 'efface', '', 'poubelle', 'Effacer tous mes dossiers', '')}</li><li>${b('toutefface', 'toutEffacer', '', 'poubelle', 'Tout effacer', 'Dossiers, infos, famille et produits notés sur cet appareil')}</li></ul><p class="petit doux" style="margin-top:18px">Pas de compte, donc pas de copie ailleurs : si vous changez de téléphone ou videz votre navigateur, vos dossiers ne suivent pas.</p></div></div>`;
 }
 };
 const lienOffre = o => esc(/^https:\/\//.test(o.source) ? o.source : '#');
@@ -438,6 +438,13 @@ const F = {
   pasRecu() { delete cour().recu; garde(); },
   supprime() { const l = S.achats; S.achats = l.filter(a => a.id !== S.ouvert); garde(); dit('Dossier supprimé.', () => { S.achats = l; garde(); }); return F.retour(); },
   efface() { const l = S.achats; if (!l.length) { dit('Aucun dossier à effacer.'); return; } S.achats = []; garde(); dit('Dossiers effacés.', () => { S.achats = l; garde(); }); },
+  toutEffacer() {
+    const cles = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('henkin-')) cles.push([k, localStorage.getItem(k)]); } cles.forEach(([k]) => localStorage.removeItem(k)); } catch {}
+    try { caches.delete('henkin-partage').catch(() => {}); } catch {}
+    const s = S, i = infos, v = neuves; infos = {}; brouillon = null; neuves = new Set(); if (image) URL.revokeObjectURL(image); image = '';
+    S = { ...S, garde: true, achats: [], n: 0, ouvert: 0, f: vide(), brut: '', lu: '', texte: '', mot: '', res: [], envies: [], famille: [], qui: 0, ext: false, partvu: false };
+    dit('Tout est effacé de cet appareil.', () => { S = { ...s, ecran: S.ecran }; infos = i; neuves = v; try { cles.forEach(([k, x]) => localStorage.setItem(k, x)); } catch {} });
+  },
   avecExt() { S.ext = !S.ext; try { S.ext ? localStorage.setItem('henkin-ext', '1') : localStorage.removeItem('henkin-ext'); } catch {} },
   garder() { S.garde = !S.garde; garde(); }
 };

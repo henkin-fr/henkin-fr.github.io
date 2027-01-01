@@ -1,0 +1,2 @@
+/* Retire les offres terminées depuis la dernière mise à jour de la liste. */
+{const n=new Date(),j=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');document.querySelectorAll('[data-fin]').forEach(l=>{if(l.dataset.fin<j)l.remove()});document.querySelectorAll('.liste').forEach(u=>{if(!u.children.length)u.outerHTML='<p>Plus aucune offre ici pour le moment.</p>'})}
